@@ -632,10 +632,8 @@
             { id: 21, name: "Maioneză", desc: "Maioneză de casă", price: 5, category: "sosuri", emoji: "🥚" },
             
             // Desert
-            { id: 22, name: "Tort de ciocolată", desc: "Tort de ciocolată cu frișcă", price: 18, category: "desert", emoji: "🍰" },
-            { id: 23, name: "Înghețată", desc: "Înghețată cu ciocolată", price: 12, category: "desert", emoji: "🍦" },
-            { id: 24, name: "Papanas", desc: "Păpanaș cu brânză și smântână", price: 15, category: "desert", emoji: "🧇" },
-            
+            { id: 73, name: "Plăcintă cu iaurt și telemea", weight: "100 g", desc: "Decorul din poză nu este inclus", price: 5.5, category: "desert", emoji: "🍰", image: "images/placinta-iaurt-telemea.webp" },
+
             // Băuturi
             { id: 25, name: "Coca Cola", desc: "33ml", price: 8, category: "bauturi", emoji: "🥤" },
             { id: 26, name: "Fanta", desc: "33ml", price: 8, category: "bauturi", emoji: "🥤" },
@@ -645,6 +643,9 @@
         ];
 
         let cart = [];
+
+        // 14 -> "14", 5.5 -> "5,50"
+        const lei = n => Number.isInteger(n) ? String(n) : n.toFixed(2).replace(".", ",");
 
         // Render Menu
         function renderMenu(category = 'all') {
@@ -667,7 +668,7 @@
                             <h3>${item.name}</h3>
                             <p>${[item.weight, item.desc].filter(Boolean).join(" · ")}</p>
                             <div class="menu-item-footer">
-                                <span class="price">${item.price} lei</span>
+                                <span class="price">${lei(item.price)} lei</span>
                                 <button class="add-btn" onclick="addToCart(${item.id})">+</button>
                             </div>
                         </div>
@@ -728,7 +729,7 @@
                     <div class="cart-item">
                         <div class="cart-item-info">
                             <h4>${item.emoji} ${item.name}</h4>
-                            <span>${item.price} lei</span>
+                            <span>${lei(item.price)} lei</span>
                         </div>
                         <div class="cart-item-qty">
                             <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
@@ -739,7 +740,7 @@
                 `).join('');
                 
                 const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-                document.getElementById('totalAmount').textContent = total;
+                document.getElementById('totalAmount').textContent = lei(total);
                 cartTotal.style.display = 'block';
             }
         }
@@ -755,10 +756,10 @@
             let message = "🍔 *Comandă FlacaraFood*%0A%0A";
             
             cart.forEach(item => {
-                message += `${item.qty}x ${item.name} - ${item.price * item.qty} lei%0A`;
+                message += `${item.qty}x ${item.name} - ${lei(item.price * item.qty)} lei%0A`;
             });
             
-            message += `%0A*Total: ${total} lei*`;
+            message += `%0A*Total: ${lei(total)} lei*`;
             
             // Replace with your phone number
             window.open(`https://wa.me/40723563587?text=${message}`, '_blank');
