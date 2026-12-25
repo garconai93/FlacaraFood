@@ -754,7 +754,7 @@
                 <tr><th></th><th>100 ${um}</th>${col(`<th>${item.weight}</th>`)}</tr>
                 <tr><td>Energie</td><td>${en(kcal)}</td>${col(`<td>${en(kcal * portie)}</td>`)}</tr>
                 ${rest.map((v, i) => `<tr><td>${nume[i]}</td><td>${nr(v, i === 5 ? 2 : 1)} g</td>${col(`<td>${nr(v * portie, i === 5 ? 2 : 1)} g</td>`)}</tr>`).join("")}
-            </table><p class="nutri-note">Valori estimative, calculate după o rețetă standard.</p></div></div>`;
+            </table><p class="nutri-note">Valori estimative</p></div></div>`;
         }
 
         function toggleInfo(el) {
