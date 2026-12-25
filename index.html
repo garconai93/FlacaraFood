@@ -372,6 +372,115 @@
             box-shadow: 0 0 20px rgba(255, 107, 53, 0.6);
         }
 
+        /* Alegere garnitura */
+        .side-dialog {
+            margin: auto;
+            width: min(560px, calc(100% - 24px));
+            max-height: 85vh;
+            padding: 0;
+            border: 1px solid rgba(255, 107, 53, 0.5);
+            border-radius: 20px;
+            background: #141414;
+            color: var(--light);
+            font-family: inherit;
+        }
+
+        .side-dialog::backdrop {
+            background: rgba(0, 0, 0, 0.75);
+        }
+
+        .side-head {
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 20px;
+            background: #141414;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .side-head h3 {
+            font-size: 1.15rem;
+            line-height: 1.35;
+        }
+
+        .side-close {
+            flex: none;
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: none;
+            color: var(--light);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .side-list {
+            padding: 12px;
+        }
+
+        .side-option {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            min-height: 64px;
+            padding: 8px 12px 8px 8px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--light);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .side-option:hover, .side-option:focus-visible {
+            border-color: var(--primary);
+            background: rgba(255, 107, 53, 0.15);
+        }
+
+        .side-option img {
+            flex: none;
+            width: 84px;
+            height: 56px;
+            border-radius: 9px;
+            object-fit: cover;
+        }
+
+        .side-option .side-name {
+            flex: 1;
+            font-weight: 600;
+        }
+
+        .side-option small {
+            display: block;
+            margin-top: 2px;
+            color: #aaa;
+            font-size: 0.78rem;
+            font-weight: 400;
+            line-height: 1.35;
+        }
+
+        .side-option small strong {
+            color: var(--light);
+        }
+
+        .side-option .side-price {
+            flex: none;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .side-none {
+            justify-content: center;
+            text-align: center;
+            font-weight: 600;
+        }
+
         /* Cart Sidebar */
         .cart-sidebar {
             position: fixed;
@@ -651,6 +760,15 @@
         </div>
     </div>
 
+    <!-- Alegere garnitura -->
+    <dialog class="side-dialog" id="sideDialog" aria-labelledby="sideTitle" onclick="if (event.target === this) this.close()">
+        <div class="side-head">
+            <h3 id="sideTitle"></h3>
+            <button class="side-close" onclick="document.getElementById('sideDialog').close()" aria-label="Închide">×</button>
+        </div>
+        <div class="side-list" id="sideList"></div>
+    </dialog>
+
     <script>
         // Menu Data
         const menuItems = [
@@ -802,16 +920,55 @@
         }
 
         // Cart Functions
+        // Felurile principale la care clientul isi alege garnitura: toate gratarele + ostropel (37) si cotlet (39)
+        const cuGarnitura = item => item.category === 'gratare' || [37, 39].includes(item.id);
+
         function addToCart(id) {
             const item = menuItems.find(i => i.id === id);
+            if (cuGarnitura(item)) {
+                alegeGarnitura(item);
+            } else {
+                adauga(item);
+            }
+        }
+
+        function alegeGarnitura(item) {
+            const dialog = document.getElementById('sideDialog');
+            document.getElementById('sideTitle').textContent = `Alege garnitura pentru ${item.name}`;
+            document.getElementById('sideList').innerHTML =
+                `<button class="side-option side-none" onclick="adaugaCu(${item.id})">Fără garnitură – ${lei(item.price)} lei</button>` +
+                menuItems.filter(g => g.category === 'garnituri').map(g => `
+                    <button class="side-option" onclick="adaugaCu(${item.id}, ${g.id})">
+                        ${g.image ? `<img src="${g.image}" alt="">` : ''}
+                        <span class="side-name">${g.name}<small>${g.weight}${g.ingr ? ' – ' + alergeni(g.ingr) : ''}${g.poate ? `<br>Poate conține: <strong>${g.poate}</strong>` : ''}</small></span>
+                        <span class="side-price">+${lei(g.price)} lei</span>
+                    </button>`).join('');
+            dialog.showModal();
+            dialog.scrollTop = 0;
+        }
+
+        function adaugaCu(id, idGarnitura) {
+            adauga(menuItems.find(i => i.id === id), menuItems.find(i => i.id === idGarnitura));
+            document.getElementById('sideDialog').close();
+        }
+
+        // Felul si garnitura intra in cos ca un singur rand
+        function adauga(item, garnitura) {
+            const id = garnitura ? `${item.id}+${garnitura.id}` : `${item.id}`;
             const existing = cart.find(i => i.id === id);
-            
+
             if (existing) {
                 existing.qty++;
             } else {
-                cart.push({ ...item, qty: 1 });
+                cart.push({
+                    id,
+                    name: garnitura ? `${item.name} + ${garnitura.name}` : item.name,
+                    emoji: item.emoji,
+                    price: item.price + (garnitura ? garnitura.price : 0),
+                    qty: 1
+                });
             }
-            
+
             updateCart();
         }
 
@@ -849,9 +1006,9 @@
                             <span>${lei(item.price)} lei</span>
                         </div>
                         <div class="cart-item-qty">
-                            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                            <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
                             <span>${item.qty}</span>
-                            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                            <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
                         </div>
                     </div>
                 `).join('');
@@ -873,7 +1030,7 @@
             let message = "🍔 *Comandă FlacaraFood*%0A%0A";
             
             cart.forEach(item => {
-                message += `${item.qty}x ${item.name} - ${lei(item.price * item.qty)} lei%0A`;
+                message += `${item.qty}x ${encodeURIComponent(item.name)} - ${lei(item.price * item.qty)} lei%0A`;
             });
             
             message += `%0A*Total: ${lei(total)} lei*`;
