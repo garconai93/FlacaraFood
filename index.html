@@ -254,6 +254,11 @@
             margin-bottom: 15px;
         }
 
+        .menu-item p strong {
+            color: var(--light);
+            font-weight: 700;
+        }
+
         .menu-item-footer {
             display: flex;
             justify-content: space-between;
@@ -572,59 +577,59 @@
             { id: 12, name: "Meniu ZIUA 2", desc: "Ciorbă + Fel principal + Băutură", price: 35, category: "meniulzilei", emoji: "📅" },
 
             // Ciorbe
-            { id: 30, name: "Ciorbă de fasole cu afumătură", weight: "300 g", price: 14, category: "ciorbe", emoji: "🍲", image: "images/ciorba-fasole-afumatura.webp" },
-            { id: 31, name: "Ciorbă de pui cu tăieței", weight: "350 g", price: 15, category: "ciorbe", emoji: "🍲", image: "images/ciorba-pui-taietei.webp" },
-            { id: 32, name: "Ciorbă de burtă", weight: "300 g", price: 22, category: "ciorbe", emoji: "🍲", image: "images/ciorba-burta.webp" },
-            { id: 33, name: "Ciorbă de perișoare", weight: "350 g", price: 15, category: "ciorbe", emoji: "🍲" },
-            { id: 34, name: "Ciorbă de porc", weight: "350 g", price: 15, category: "ciorbe", emoji: "🍲" },
-            { id: 35, name: "Ciorbă rădăuțeană", weight: "350 g", price: 18, category: "ciorbe", emoji: "🍲" },
-            { id: 36, name: "Ciorbă de văcuță", weight: "350 g", price: 20, category: "ciorbe", emoji: "🍲" },
+            { id: 30, name: "Ciorbă de fasole cu afumătură", weight: "300 g", price: 14, category: "ciorbe", emoji: "🍲", image: "images/ciorba-fasole-afumatura.webp", ingr: "fasole, afumătură de porc, cartofi, morcov, ceapă, ardei, **țelină**, roșii, pătrunjel" },
+            { id: 31, name: "Ciorbă de pui cu tăieței", weight: "350 g", price: 15, category: "ciorbe", emoji: "🍲", image: "images/ciorba-pui-taietei.webp", ingr: "carne de pui, **tăieței (grâu, ou)**, morcov, ceapă, ardei, **țelină**, roșii, pătrunjel" },
+            { id: 32, name: "Ciorbă de burtă", weight: "300 g", price: 22, category: "ciorbe", emoji: "🍲", image: "images/ciorba-burta.webp", ingr: "burtă de vită, **smântână (lapte)**, **ou**, morcov, ceapă, **țelină**, usturoi, oțet, pătrunjel" },
+            { id: 33, name: "Ciorbă de perișoare", weight: "350 g", price: 15, category: "ciorbe", emoji: "🍲", ingr: "carne tocată, orez, **ou**, morcov, ceapă, ardei, **țelină**, roșii, pătrunjel, leuștean" },
+            { id: 34, name: "Ciorbă de porc", weight: "350 g", price: 15, category: "ciorbe", emoji: "🍲", ingr: "carne de porc, cartofi, morcov, ceapă, ardei, **țelină**, roșii, pătrunjel, leuștean" },
+            { id: 35, name: "Ciorbă rădăuțeană", weight: "350 g", price: 18, category: "ciorbe", emoji: "🍲", ingr: "carne de pui, **smântână (lapte)**, **ou**, morcov, ceapă, **țelină**, ardei, usturoi, oțet, pătrunjel" },
+            { id: 36, name: "Ciorbă de văcuță", weight: "350 g", price: 20, category: "ciorbe", emoji: "🍲", ingr: "carne de vită, cartofi, morcov, ceapă, ardei, **țelină**, roșii, pătrunjel, leuștean" },
 
             // Mâncare gătită
-            { id: 37, name: "Ostropel de pui", weight: "250 g", price: 14, category: "gatita", emoji: "🍲", image: "images/ostropel-pui.webp" },
-            { id: 38, name: "Mazăre cu pui", weight: "300 g", price: 20, category: "gatita", emoji: "🍲", image: "images/mazare-pui.webp" },
-            { id: 39, name: "Cotlet de porc cu legume", weight: "250 g", price: 15, category: "gatita", emoji: "🍲", image: "images/cotlet-porc-legume.webp" },
-            { id: 40, name: "Tochitură cu mămăliguță, ou și telemea", weight: "350 g", price: 24, category: "gatita", emoji: "🍲", image: "images/tochitura.webp" },
-            { id: 41, name: "Ciulama de pui cu mămăliguță", weight: "400 g", price: 22, category: "gatita", emoji: "🍲", image: "images/ciulama-pui.webp" },
-            { id: 42, name: "Varză cu carne de porc, mămăligă și ardei iute", weight: "300 g", price: 22, category: "gatita", emoji: "🍲", image: "images/varza-porc.webp" },
-            { id: 43, name: "Rasol din ciolan de porc", weight: "400 g", price: 25, category: "gatita", emoji: "🍲", image: "images/rasol-ciolan.webp" },
+            { id: 37, name: "Ostropel de pui", weight: "250 g", price: 14, category: "gatita", emoji: "🍲", image: "images/ostropel-pui.webp", ingr: "ciocănele de pui, roșii, ceapă, ardei, usturoi, **făină de grâu**, ulei, pătrunjel" },
+            { id: 38, name: "Mazăre cu pui", weight: "300 g", price: 20, category: "gatita", emoji: "🍲", image: "images/mazare-pui.webp", ingr: "mazăre, carne de pui, morcov, cartofi, ceapă, ardei, roșii, ulei, pătrunjel" },
+            { id: 39, name: "Cotlet de porc cu legume", weight: "250 g", price: 15, category: "gatita", emoji: "🍲", image: "images/cotlet-porc-legume.webp", ingr: "cotlet de porc, ciuperci, ardei, ceapă, roșii, ulei, pătrunjel" },
+            { id: 40, name: "Tochitură cu mămăliguță, ou și telemea", weight: "350 g", price: 24, category: "gatita", emoji: "🍲", image: "images/tochitura.webp", ingr: "carne de porc, mămăligă, **ou**, **telemea (lapte)**, ceapă, usturoi, roșii, ulei" },
+            { id: 41, name: "Ciulama de pui cu mămăliguță", weight: "400 g", price: 22, category: "gatita", emoji: "🍲", image: "images/ciulama-pui.webp", ingr: "carne de pui, mămăligă, **smântână (lapte)**, **făină de grâu**, ceapă, ardei, usturoi, pătrunjel" },
+            { id: 42, name: "Varză cu carne de porc, mămăligă și ardei iute", weight: "300 g", price: 22, category: "gatita", emoji: "🍲", image: "images/varza-porc.webp", ingr: "varză, carne de porc, afumătură de porc, mămăligă, ardei iute, ceapă, roșii, ulei" },
+            { id: 43, name: "Rasol din ciolan de porc", weight: "400 g", price: 25, category: "gatita", emoji: "🍲", image: "images/rasol-ciolan.webp", ingr: "ciolan de porc, cartofi, morcovi, usturoi, pătrunjel" },
 
             // Grătare și fripturi
-            { id: 44, name: "Pulpă de pui dezosată", weight: "100 g", desc: "Garnitura din poză nu este inclusă", price: 12, category: "gratare", emoji: "🍗", image: "images/pulpa-pui-dezosata.webp" },
-            { id: 45, name: "Pulpă de pui cu os la cuptor", weight: "150 g", desc: "Garnitura din poză nu este inclusă", price: 11, category: "gratare", emoji: "🍗", image: "images/pulpa-pui-os-cuptor.webp" },
-            { id: 46, name: "Șnițel de pui pufos", weight: "100 g", desc: "Garnitura din poză nu este inclusă", price: 12, category: "gratare", emoji: "🍗", image: "images/snitel-pui-pufos.webp" },
-            { id: 47, name: "Aripioare de pui la cuptor", weight: "150 g", desc: "Garnitura din poză nu este inclusă", price: 12, category: "gratare", emoji: "🍗", image: "images/aripioare-pui-cuptor.webp" },
-            { id: 48, name: "Cârnat afumat", weight: "80 g", desc: "Garnitura din poză nu este inclusă", price: 10, category: "gratare", emoji: "🌭", image: "images/carnat-afumat.webp" },
-            { id: 49, name: "Șnițel crocant din cotlet de porc", weight: "100 g", desc: "Garnitura din poză nu este inclusă", price: 12, category: "gratare", emoji: "🥩", image: "images/snitel-crocant-porc.webp" },
-            { id: 50, name: "Cârnăciori subțiri", weight: "100 g", desc: "Garnitura din poză nu este inclusă", price: 12, category: "gratare", emoji: "🌭", image: "images/carnaciori-subtiri.webp" },
+            { id: 44, name: "Pulpă de pui dezosată", weight: "100 g", desc: "Garnitura din poză nu este inclusă", price: 12, category: "gratare", emoji: "🍗", image: "images/pulpa-pui-dezosata.webp", ingr: "pulpă de pui dezosată, ulei, condimente" },
+            { id: 45, name: "Pulpă de pui cu os la cuptor", weight: "150 g", desc: "Garnitura din poză nu este inclusă", price: 11, category: "gratare", emoji: "🍗", image: "images/pulpa-pui-os-cuptor.webp", ingr: "pulpă de pui cu os, ulei, condimente" },
+            { id: 46, name: "Șnițel de pui pufos", weight: "100 g", desc: "Garnitura din poză nu este inclusă", price: 12, category: "gratare", emoji: "🍗", image: "images/snitel-pui-pufos.webp", ingr: "carne de pui, **ou**, **făină de grâu**, ulei, condimente" },
+            { id: 47, name: "Aripioare de pui la cuptor", weight: "150 g", desc: "Garnitura din poză nu este inclusă", price: 12, category: "gratare", emoji: "🍗", image: "images/aripioare-pui-cuptor.webp", ingr: "aripioare de pui, ulei, condimente" },
+            { id: 48, name: "Cârnat afumat", weight: "80 g", desc: "Garnitura din poză nu este inclusă", price: 10, category: "gratare", emoji: "🌭", image: "images/carnat-afumat.webp", ingr: "carne de porc, usturoi, condimente" },
+            { id: 49, name: "Șnițel crocant din cotlet de porc", weight: "100 g", desc: "Garnitura din poză nu este inclusă", price: 12, category: "gratare", emoji: "🥩", image: "images/snitel-crocant-porc.webp", ingr: "cotlet de porc, **ou**, **făină de grâu**, **pesmet (grâu)**, ulei, condimente" },
+            { id: 50, name: "Cârnăciori subțiri", weight: "100 g", desc: "Garnitura din poză nu este inclusă", price: 12, category: "gratare", emoji: "🌭", image: "images/carnaciori-subtiri.webp", ingr: "carne tocată, usturoi, condimente" },
 
             // Garnituri
-            { id: 51, name: "Cartofi pai", weight: "120 g", price: 8, category: "garnituri", emoji: "🍟", image: "images/cartofi-pai.webp" },
-            { id: 52, name: "Cartofi wedges", weight: "150 g", price: 10, category: "garnituri", emoji: "🥔", image: "images/cartofi-wedges.webp" },
-            { id: 53, name: "Cartofi la cuptor", weight: "200 g", desc: "Decorul din poză nu este inclus", price: 10, category: "garnituri", emoji: "🥔", image: "images/cartofi-cuptor.webp" },
-            { id: 54, name: "Piure", weight: "200 g", price: 8, category: "garnituri", emoji: "🥔", image: "images/piure.webp" },
-            { id: 55, name: "Orez", weight: "200 g", price: 8, category: "garnituri", emoji: "🍚", image: "images/orez.webp" },
-            { id: 56, name: "Ciuperci sote", weight: "150 g", desc: "Decorul din poză nu este inclus", price: 10, category: "garnituri", emoji: "🍄", image: "images/ciuperci-sote.webp" },
-            { id: 57, name: "Păstăi verzi", weight: "150 g", price: 10, category: "garnituri", emoji: "🥬", image: "images/pastai-verzi.webp" },
-            { id: 58, name: "Legume sote", weight: "200 g", price: 12, category: "garnituri", emoji: "🥦", image: "images/legume-sote.webp" },
-            { id: 59, name: "Fasole bătută", weight: "200 g", desc: "Decorul din poză nu este inclus", price: 12, category: "garnituri", emoji: "🍲", image: "images/fasole-batuta.webp" },
+            { id: 51, name: "Cartofi pai", weight: "120 g", price: 8, category: "garnituri", emoji: "🍟", image: "images/cartofi-pai.webp", ingr: "cartofi, **telemea (lapte)**, ulei, sare" },
+            { id: 52, name: "Cartofi wedges", weight: "150 g", price: 10, category: "garnituri", emoji: "🥔", image: "images/cartofi-wedges.webp", ingr: "cartofi, **telemea (lapte)**, ulei, condimente" },
+            { id: 53, name: "Cartofi la cuptor", weight: "200 g", desc: "Decorul din poză nu este inclus", price: 10, category: "garnituri", emoji: "🥔", image: "images/cartofi-cuptor.webp", ingr: "cartofi, ulei, usturoi, condimente" },
+            { id: 54, name: "Piure", weight: "200 g", price: 8, category: "garnituri", emoji: "🥔", image: "images/piure.webp", ingr: "cartofi, **lapte**, **unt (lapte)**, sare" },
+            { id: 55, name: "Orez", weight: "200 g", price: 8, category: "garnituri", emoji: "🍚", image: "images/orez.webp", ingr: "orez, morcov, ardei, ceapă, ulei, pătrunjel" },
+            { id: 56, name: "Ciuperci sote", weight: "150 g", desc: "Decorul din poză nu este inclus", price: 10, category: "garnituri", emoji: "🍄", image: "images/ciuperci-sote.webp", ingr: "ciuperci champignon, usturoi, ulei, pătrunjel" },
+            { id: 57, name: "Păstăi verzi", weight: "150 g", price: 10, category: "garnituri", emoji: "🥬", image: "images/pastai-verzi.webp", ingr: "păstăi verzi, morcov, ceapă, ardei, usturoi, ulei, pătrunjel" },
+            { id: 58, name: "Legume sote", weight: "200 g", price: 12, category: "garnituri", emoji: "🥦", image: "images/legume-sote.webp", ingr: "broccoli, conopidă, morcov, dovlecel, ardei, ulei" },
+            { id: 59, name: "Fasole bătută", weight: "200 g", desc: "Decorul din poză nu este inclus", price: 12, category: "garnituri", emoji: "🍲", image: "images/fasole-batuta.webp", ingr: "fasole albă, ceapă, usturoi, roșii, ulei, boia" },
 
             // Salate
-            { id: 60, name: "Salată de varză albă", weight: "100 g", price: 4, category: "salate", emoji: "🥗", image: "images/salata-varza-alba.webp" },
-            { id: 61, name: "Salată de varză roșie", weight: "100 g", price: 4, category: "salate", emoji: "🥗", image: "images/salata-varza-rosie.webp" },
-            { id: 62, name: "Salată asortată", weight: "150 g", price: 8, category: "salate", emoji: "🥗", image: "images/salata-asortata.webp" },
+            { id: 60, name: "Salată de varză albă", weight: "100 g", price: 4, category: "salate", emoji: "🥗", image: "images/salata-varza-alba.webp", ingr: "varză albă, morcov, ulei, oțet, pătrunjel" },
+            { id: 61, name: "Salată de varză roșie", weight: "100 g", price: 4, category: "salate", emoji: "🥗", image: "images/salata-varza-rosie.webp", ingr: "varză roșie, ulei, oțet, pătrunjel" },
+            { id: 62, name: "Salată asortată", weight: "150 g", price: 8, category: "salate", emoji: "🥗", image: "images/salata-asortata.webp", ingr: "roșii, castraveți, ridichi, ceapă verde, pătrunjel, mărar, ulei" },
 
             // Platouri
-            { id: 63, name: "Salată boeuf", weight: "1 kg", price: 85, category: "platouri", emoji: "🥗", image: "images/salata-boeuf.webp" },
-            { id: 64, name: "Sarmale cu mămăliguță", weight: "1 kg", price: 75, category: "platouri", emoji: "🍲", image: "images/sarmale-mamaliguta.webp" },
-            { id: 65, name: "Platou mixt grill", weight: "1,5 kg", desc: "aprox. 6 persoane", price: 165, category: "platouri", emoji: "🍖", image: "images/platou-mixt-grill.webp" },
-            { id: 66, name: "Platou brânzeturi și mezeluri", weight: "1,2 kg", desc: "aprox. 6 persoane", price: 220, category: "platouri", emoji: "🧀", image: "images/platou-branzeturi-mezeluri.webp" },
-            { id: 67, name: "Platou aperitiv", weight: "1,4 kg", desc: "aprox. 6 persoane", price: 220, category: "platouri", emoji: "🧀", image: "images/platou-aperitiv.webp" },
-            { id: 68, name: "Platou aperitiv mixt", weight: "1,2 kg", desc: "aprox. 6 persoane", price: 220, category: "platouri", emoji: "🧀", image: "images/platou-aperitiv-mixt.webp" },
-            { id: 69, name: "Platou cald", weight: "2 kg", desc: "aprox. 6 persoane", price: 160, category: "platouri", emoji: "🍖", image: "images/platou-cald.webp" },
-            { id: 70, name: "Platou cald mixt", weight: "2 kg", desc: "aprox. 6 persoane", price: 170, category: "platouri", emoji: "🍖", image: "images/platou-cald-mixt.webp" },
-            { id: 71, name: "Platou cu frigărui și crispy", weight: "1,6 kg", desc: "aprox. 6 persoane", price: 165, category: "platouri", emoji: "🍢", image: "images/platou-frigarui-crispy.webp" },
-            { id: 72, name: "Platou aperitive festive", weight: "1,5 kg", desc: "aprox. 6 persoane", price: 170, category: "platouri", emoji: "🍢", image: "images/platou-aperitive-festive.webp" },
+            { id: 63, name: "Salată boeuf", weight: "1 kg", price: 85, category: "platouri", emoji: "🥗", image: "images/salata-boeuf.webp", ingr: "cartofi, carne, morcov, castraveți murați, gogoșari, **ou**, **maioneză (ou, muștar)**, pătrunjel" },
+            { id: 64, name: "Sarmale cu mămăliguță", weight: "1 kg", price: 75, category: "platouri", emoji: "🍲", image: "images/sarmale-mamaliguta.webp", ingr: "foi de viță, carne tocată, orez, ceapă, roșii, mărar, mămăligă" },
+            { id: 65, name: "Platou mixt grill", weight: "1,5 kg", desc: "aprox. 6 persoane", price: 165, category: "platouri", emoji: "🍖", image: "images/platou-mixt-grill.webp", ingr: "frigărui de pui, aripioare de pui, ceafă de porc, cârnăciori, ardei, ceapă, castraveți murați" },
+            { id: 66, name: "Platou brânzeturi și mezeluri", weight: "1,2 kg", desc: "aprox. 6 persoane", price: 220, category: "platouri", emoji: "🧀", image: "images/platou-branzeturi-mezeluri.webp", ingr: "**brânză cu mucegai**, **cheddar**, **brânză maturată**, **camembert**, **mozzarella** (**lapte**), salam, prosciutto, **bile de cașcaval pane (lapte, grâu, ou)**, **grisine (grâu)**, **covrigei cu susan (grâu, susan)**, struguri, măsline, roșii, castraveți" },
+            { id: 67, name: "Platou aperitiv", weight: "1,4 kg", desc: "aprox. 6 persoane", price: 220, category: "platouri", emoji: "🧀", image: "images/platou-aperitiv.webp", ingr: "**brânză cu mucegai**, **cheddar**, **brânză maturată**, **camembert**, **mozzarella**, **rulouri de brânză** (**lapte**), **bile de cașcaval pane (lapte, grâu, ou)**, **grisine (grâu)**, **covrigei (grâu)**, struguri, măsline, roșii, castraveți" },
+            { id: 68, name: "Platou aperitiv mixt", weight: "1,2 kg", desc: "aprox. 6 persoane", price: 220, category: "platouri", emoji: "🧀", image: "images/platou-aperitiv-mixt.webp", ingr: "**camembert**, **cheddar**, **emmental**, **mozzarella**, **telemea** (**lapte**), salam, prosciutto, **bruschete (grâu)** cu roșii, **bile de cașcaval pane (lapte, grâu, ou)**, **covrigei cu susan (grâu, susan)**, coacăze roșii, măsline, roșii, castraveți" },
+            { id: 69, name: "Platou cald", weight: "2 kg", desc: "aprox. 6 persoane", price: 160, category: "platouri", emoji: "🍖", image: "images/platou-cald.webp", ingr: "aripioare și ciocănele de pui, ceafă de porc, cârnăciori, cartofi, ardei, castraveți murați, pătrunjel" },
+            { id: 70, name: "Platou cald mixt", weight: "2 kg", desc: "aprox. 6 persoane", price: 170, category: "platouri", emoji: "🍖", image: "images/platou-cald-mixt.webp", ingr: "aripioare și ciocănele de pui, ceafă de porc, cârnăciori, cartofi wedges, **telemea (lapte)**, ardei, castraveți murați" },
+            { id: 71, name: "Platou cu frigărui și crispy", weight: "1,6 kg", desc: "aprox. 6 persoane", price: 165, category: "platouri", emoji: "🍢", image: "images/platou-frigarui-crispy.webp", ingr: "frigărui de pui cu ardei și ceapă, **crispy de pui (grâu, ou)**, cartofi pai, **telemea (lapte)**, **bile de cașcaval pane (lapte, grâu, ou)**, roșii, castraveți" },
+            { id: 72, name: "Platou aperitive festive", weight: "1,5 kg", desc: "aprox. 6 persoane", price: 170, category: "platouri", emoji: "🍢", image: "images/platou-aperitive-festive.webp", ingr: "**crispy de pui (grâu, ou)**, **chifteluțe cu susan (susan, ou, grâu)**, **rulade cu șuncă și cașcaval (lapte, grâu, ou)**, **chiftele cu legume (ou, grâu)**, **bile de cașcaval pane (lapte, grâu, ou)**, **telemea (lapte)**, **cașcaval (lapte)**, salam, măsline, roșii, castraveți" },
 
             // Sosuri
             { id: 19, name: "Sos de usturoi", desc: "Sos de usturoi", price: 5, category: "sosuri", emoji: "🧄" },
@@ -632,7 +637,7 @@
             { id: 21, name: "Maioneză", desc: "Maioneză de casă", price: 5, category: "sosuri", emoji: "🥚" },
             
             // Desert
-            { id: 73, name: "Plăcintă cu iaurt și telemea", weight: "100 g", desc: "Decorul din poză nu este inclus", price: 5.5, category: "desert", emoji: "🍰", image: "images/placinta-iaurt-telemea.webp" },
+            { id: 73, name: "Plăcintă cu iaurt și telemea", weight: "100 g", desc: "Decorul din poză nu este inclus", price: 5.5, category: "desert", emoji: "🍰", image: "images/placinta-iaurt-telemea.webp", ingr: "**foi de plăcintă (grâu)**, **iaurt (lapte)**, **telemea (lapte)**, **ou**, zahăr, coajă de lămâie" },
 
             // Băuturi
             { id: 74, name: "Pepsi", weight: "0,5 l", price: 8, category: "bauturi", emoji: "🥤", image: "images/bautura-pepsi.webp" },
@@ -645,6 +650,9 @@
         ];
 
         let cart = [];
+
+        // **ou** -> <strong>ou</strong> (alergenii)
+        const alergeni = t => t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 
         // 14 -> "14", 5.5 -> "5,50"
         const lei = n => Number.isInteger(n) ? String(n) : n.toFixed(2).replace(".", ",");
@@ -668,7 +676,7 @@
                         <div class="menu-item-image">${item.image ? `<img src="${item.image}" alt="${item.name}" width="900" height="600" loading="lazy">` : item.emoji}</div>
                         <div class="menu-item-content">
                             <h3>${item.name}</h3>
-                            <p>${[item.weight, item.desc].filter(Boolean).join(" · ")}</p>
+                            <p>${item.weight || ""}${item.ingr ? " – " + alergeni(item.ingr) : ""}${item.ingr && item.desc ? "<br>" : item.weight && item.desc ? " · " : ""}${item.desc || ""}</p>
                             <div class="menu-item-footer">
                                 <span class="price">${lei(item.price)} lei</span>
                                 <button class="add-btn" onclick="addToCart(${item.id})">+</button>
