@@ -969,20 +969,24 @@
         }
 
         // Felul si garnitura intra in cos ca un singur rand
+        function linieCos(item, garnitura) {
+            return {
+                id: garnitura ? `${item.id}+${garnitura.id}` : `${item.id}`,
+                name: garnitura ? `${item.name} + ${garnitura.name}` : item.name,
+                emoji: item.emoji,
+                price: item.price + (garnitura ? garnitura.price : 0),
+                qty: 1
+            };
+        }
+
         function adauga(item, garnitura) {
-            const id = garnitura ? `${item.id}+${garnitura.id}` : `${item.id}`;
-            const existing = cart.find(i => i.id === id);
+            const linie = linieCos(item, garnitura);
+            const existing = cart.find(i => i.id === linie.id);
 
             if (existing) {
                 existing.qty++;
             } else {
-                cart.push({
-                    id,
-                    name: garnitura ? `${item.name} + ${garnitura.name}` : item.name,
-                    emoji: item.emoji,
-                    price: item.price + (garnitura ? garnitura.price : 0),
-                    qty: 1
-                });
+                cart.push(linie);
             }
 
             updateCart();
@@ -1012,7 +1016,36 @@
             }
         }
 
+        // Cosul ramane salvat in browserul clientului 24 de ore; numele si preturile se iau mereu din menu.js
+        const CHEIE_COS = 'flacarafood-cos';
+        const PASTREAZA_COSUL = 24 * 60 * 60 * 1000;
+
+        function salveazaCosul() {
+            try {
+                if (cart.length) {
+                    localStorage.setItem(CHEIE_COS, JSON.stringify({ data: Date.now(), produse: cart.map(({ id, qty }) => ({ id, qty })) }));
+                } else {
+                    localStorage.removeItem(CHEIE_COS);
+                }
+            } catch (e) { /* navigare privata: cosul merge, dar nu se salveaza */ }
+        }
+
+        function incarcaCosul() {
+            try {
+                const salvat = JSON.parse(localStorage.getItem(CHEIE_COS));
+                if (!salvat || Date.now() - salvat.data > PASTREAZA_COSUL) return;
+                cart = salvat.produse.flatMap(({ id, qty }) => {
+                    const [item, garnitura] = String(id).split('+').map(n => menuItems.find(i => i.id === Number(n)));
+                    const lipsa = !item || (String(id).includes('+') && !garnitura);
+                    return lipsa || !(Number.isInteger(qty) && qty > 0) ? [] : [{ ...linieCos(item, garnitura), qty }];
+                });
+            } catch (e) {
+                cart = [];
+            }
+        }
+
         function updateCart() {
+            salveazaCosul();
             document.getElementById('cartCount').textContent = cart.reduce((sum, i) => sum + i.qty, 0);
             
             const cartItems = document.getElementById('cartItems');
@@ -1077,6 +1110,8 @@
 
         // Initialize
         renderMenu();
+        incarcaCosul();
+        updateCart();
         
         // Register Service Worker for PWA
         if ('serviceWorker' in navigator) {
