@@ -238,6 +238,67 @@
             display: block;
         }
 
+        .menu-item-image.has-info {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .info-hint {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.75);
+            color: #fff;
+            font-size: 0.8rem;
+            line-height: 1.2;
+        }
+
+        /* Valori nutritionale: panou care se intinde / se strange */
+        .nutri {
+            display: grid;
+            grid-template-rows: 0fr;
+            visibility: hidden;
+            transition: grid-template-rows 0.35s ease, visibility 0.35s;
+        }
+
+        .menu-item.open .nutri {
+            grid-template-rows: 1fr;
+            visibility: visible;
+        }
+
+        .nutri > div {
+            overflow: hidden;
+        }
+
+        .nutri table {
+            width: calc(100% - 50px);
+            margin: 0 25px 25px;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .nutri th, .nutri td {
+            padding: 7px 0 7px 8px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .nutri th:first-child, .nutri td:first-child {
+            text-align: left;
+            padding-left: 0;
+            white-space: nowrap;
+        }
+
+        .nutri th {
+            color: var(--secondary);
+        }
+
+        .menu-grid:has(.open) {
+            align-items: start;
+        }
+
         .menu-item-content {
             padding: 25px;
         }
@@ -657,6 +718,30 @@
         // 14 -> "14", 5.5 -> "5,50"
         const lei = n => Number.isInteger(n) ? String(n) : n.toFixed(2).replace(".", ",");
 
+        // Valori nutritionale la 100 g/ml: [kcal, grasimi, saturati, glucide, zaharuri, proteine, sare]
+        const nr = (n, z) => n.toFixed(z).replace(/\.0+$/, "").replace(".", ",");
+        function nutriTable(item) {
+            if (!item.nutri) return "";
+            const [, q, u] = item.weight.match(/([\d,]+) (kg|g|l)/);
+            const portie = parseFloat(q.replace(",", ".")) * (u === "g" ? 1 : 1000) / 100;
+            const um = u === "l" ? "ml" : "g";
+            const col = h => portie === 1 ? "" : h;
+            const nume = ["Grăsimi", "– din care saturate", "Glucide", "– din care zaharuri", "Proteine", "Sare"];
+            const [kcal, ...rest] = item.nutri;
+            const en = k => `${Math.round(k * 4.184)} kJ<br>${Math.round(k)} kcal`;
+            return `<div class="nutri"><div><table>
+                <tr><th></th><th>100 ${um}</th>${col(`<th>${item.weight}</th>`)}</tr>
+                <tr><td>Energie</td><td>${en(kcal)}</td>${col(`<td>${en(kcal * portie)}</td>`)}</tr>
+                ${rest.map((v, i) => `<tr><td>${nume[i]}</td><td>${nr(v, i === 5 ? 2 : 1)} g</td>${col(`<td>${nr(v * portie, i === 5 ? 2 : 1)} g</td>`)}</tr>`).join("")}
+            </table></div></div>`;
+        }
+
+        function toggleInfo(el) {
+            const deschis = el.closest(".menu-item").classList.toggle("open");
+            el.setAttribute("aria-expanded", deschis);
+            el.querySelector(".info-hint").textContent = deschis ? "Închide ▴" : "Valori nutriționale ▾";
+        }
+
         // Render Menu
         function renderMenu(category = 'all') {
             const grid = document.getElementById('menuGrid');
@@ -673,7 +758,7 @@
             filtered.forEach((item, index) => {
                 grid.innerHTML += `
                     <div class="menu-item" style="animation-delay: ${index * 0.1}s">
-                        <div class="menu-item-image">${item.image ? `<img src="${item.image}" alt="${item.name}" width="900" height="600" loading="lazy">` : item.emoji}</div>
+                        <div class="menu-item-image${item.nutri ? ' has-info' : ''}"${item.nutri ? ` role="button" tabindex="0" aria-expanded="false" aria-label="Valori nutriționale ${item.name}" onclick="toggleInfo(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleInfo(this)}"` : ''}>${item.image ? `<img src="${item.image}" alt="${item.name}" width="900" height="600" loading="lazy">` : item.emoji}${item.nutri ? '<span class="info-hint">Valori nutriționale ▾</span>' : ''}</div>
                         <div class="menu-item-content">
                             <h3>${item.name}</h3>
                             <p>${item.weight || ""}${item.ingr ? " – " + alergeni(item.ingr) : ""}${item.ingr && item.desc ? "<br>" : item.weight && item.desc ? " · " : ""}${item.desc || ""}</p>
@@ -682,6 +767,7 @@
                                 <button class="add-btn" onclick="addToCart(${item.id})">+</button>
                             </div>
                         </div>
+                        ${nutriTable(item)}
                     </div>
                 `;
             });
