@@ -503,12 +503,13 @@
         
         <div class="menu-categories">
             <button class="category-btn active" onclick="filterMenu('all')">Toate</button>
+            <button class="category-btn" onclick="filterMenu('meniulzilei')">Meniul zilei</button>
             <button class="category-btn" onclick="filterMenu('ciorbe')">Ciorbe</button>
+            <button class="category-btn" onclick="filterMenu('gatita')">Mâncare gătită</button>
             <button class="category-btn" onclick="filterMenu('gratare')">Grătare și fripturi</button>
             <button class="category-btn" onclick="filterMenu('garnituri')">Garnituri</button>
             <button class="category-btn" onclick="filterMenu('salate')">Salate</button>
             <button class="category-btn" onclick="filterMenu('platouri')">Platouri</button>
-            <button class="category-btn" onclick="filterMenu('meniulzilei')">Meniul Zilei</button>
             <button class="category-btn" onclick="filterMenu('sosuri')">Sosuri</button>
             <button class="category-btn" onclick="filterMenu('desert')">Desert</button>
             <button class="category-btn" onclick="filterMenu('bauturi')">Băuturi</button>
@@ -566,6 +567,10 @@
     <script>
         // Menu Data
         const menuItems = [
+            // Meniul zilei
+            { id: 11, name: "Meniu ZIUA 1", desc: "Supă + Fel principal + Desert", price: 32, category: "meniulzilei", emoji: "📅" },
+            { id: 12, name: "Meniu ZIUA 2", desc: "Ciorbă + Fel principal + Băutură", price: 35, category: "meniulzilei", emoji: "📅" },
+
             // Ciorbe
             { id: 30, name: "Ciorbă de fasole cu afumătură", weight: "300 g", price: 14, category: "ciorbe", emoji: "🍲", image: "images/ciorba-fasole-afumatura.webp" },
             { id: 31, name: "Ciorbă de pui cu tăieței", weight: "350 g", price: 15, category: "ciorbe", emoji: "🍲", image: "images/ciorba-pui-taietei.webp" },
@@ -581,15 +586,6 @@
             { id: 3, name: "Friptură de vită", desc: "Friptură de vită cu sos", price: 45, category: "gratare", emoji: "🥩" },
             { id: 4, name: "Snitel de pui", desc: "Snitel de pui pane", price: 28, category: "gratare", emoji: "🍳" },
             
-            // Platouri
-            { id: 8, name: "Platou Mare", desc: "Carne mixtă cu garnitură", price: 55, category: "platouri", emoji: "🍽️" },
-            { id: 9, name: "Platou Frățesc", desc: "Pentru 2 persoane", price: 80, category: "platouri", emoji: "👨‍👩‍👧‍👦" },
-            { id: 10, name: "Platou de grill", desc: "Legume și carne la grătar", price: 40, category: "platouri", emoji: "🥗" },
-            
-            // Meniul zilei
-            { id: 11, name: "Meniu ZIUA 1", desc: "Supă + Fel principal + Desert", price: 32, category: "meniulzilei", emoji: "📅" },
-            { id: 12, name: "Meniu ZIUA 2", desc: "Ciorbă + Fel principal + Băutură", price: 35, category: "meniulzilei", emoji: "📅" },
-            
             // Garnituri
             { id: 13, name: "Cartofi prăjiți", desc: "Cartofi prăjiți crocanți", price: 12, category: "garnituri", emoji: "🍟" },
             { id: 14, name: "Orez", desc: "Orez basmati", price: 10, category: "garnituri", emoji: "🍚" },
@@ -599,6 +595,11 @@
             { id: 16, name: "Salată verde", desc: "Salată verde cu roșii", price: 12, category: "salate", emoji: "🥗" },
             { id: 17, name: "Salată de varză", desc: "Varză albă cu morcov", price: 10, category: "salate", emoji: "🥬" },
             { id: 18, name: "Salată de roșii", desc: "Roșii proaspete cu ceapă", price: 12, category: "salate", emoji: "🍅" },
+            
+            // Platouri
+            { id: 8, name: "Platou Mare", desc: "Carne mixtă cu garnitură", price: 55, category: "platouri", emoji: "🍽️" },
+            { id: 9, name: "Platou Frățesc", desc: "Pentru 2 persoane", price: 80, category: "platouri", emoji: "👨‍👩‍👧‍👦" },
+            { id: 10, name: "Platou de grill", desc: "Legume și carne la grătar", price: 40, category: "platouri", emoji: "🥗" },
             
             // Sosuri
             { id: 19, name: "Sos de usturoi", desc: "Sos de usturoi", price: 5, category: "sosuri", emoji: "🧄" },
@@ -629,6 +630,10 @@
                 ? menuItems 
                 : menuItems.filter(item => item.category === category);
             
+            if (filtered.length === 0) {
+                grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#888;">În curând 🍲</p>';
+            }
+
             filtered.forEach((item, index) => {
                 grid.innerHTML += `
                     <div class="menu-item" style="animation-delay: ${index * 0.1}s">
