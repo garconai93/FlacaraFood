@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valori nutriționale - FlacaraFood</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        h1 { color: #ff6b35; }
+        .tabel { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        th, td { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+        th { background: #fff1ea; }
+        caption { text-align: left; font-weight: bold; font-size: 1.15rem; padding: 24px 0 8px; color: #333; }
+        th:not(:first-child), td:not(:first-child) { text-align: right; white-space: nowrap; }
+        th:not(:first-child) { white-space: normal; }
+    </style>
+</head>
+<body>
+    <h1>Valori nutriționale</h1>
+    <p><strong>Ultima actualizare:</strong> 25 Decembrie 2026</p>
+    <p>Valori estimative, la 100 g de produs. Pentru valorile pe porție, apăsați pe poza produsului în <a href="/#menu">meniu</a>.</p>
+
+    <div class="tabel" id="tabele"></div>
+
+    <p><a href="/allergens.html">Alergeni</a></p>
+    <p><a href="/">← Înapoi la site</a></p>
+
+    <script src="menu.js"></script>
+    <script>
+        const categorii = [["ciorbe", "Ciorbe"], ["gatita", "Mâncare gătită"], ["gratare", "Grătare și fripturi"], ["garnituri", "Garnituri"], ["salate", "Salate"], ["platouri", "Platouri"], ["desert", "Desert"]];
+        const nr = (n, z) => n.toFixed(z).replace(/\.0+$/, "").replace(".", ",");
+        document.getElementById("tabele").innerHTML = categorii.map(([c, titlu]) => `<table><caption>${titlu}</caption>
+            <tr><th>Produs</th><th>Energie</th><th>Grăsimi (g)</th><th>din care saturate (g)</th><th>Glucide (g)</th><th>din care zaharuri (g)</th><th>Proteine (g)</th><th>Sare (g)</th></tr>
+            ${menuItems.filter(p => p.category === c && p.nutri).map(p => `<tr><td>${p.name}<br><small>porția: ${p.weight}</small></td><td>${Math.round(p.nutri[0] * 4.184)} kJ<br>${p.nutri[0]} kcal</td>${p.nutri.slice(1).map((v, i) => `<td>${nr(v, i === 5 ? 2 : 1)}</td>`).join("")}</tr>`).join("")}</table>`).join("");
+    </script>
+</body>
+</html>

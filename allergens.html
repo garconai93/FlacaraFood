@@ -9,11 +9,16 @@
         h1 { color: #ff6b35; }
         h2 { color: #333; margin-top: 25px; }
         .alert { background: #fff3cd; padding: 15px; border-radius: 5px; margin: 20px 0; }
+        .tabel { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        th, td { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+        th { background: #fff1ea; }
+        caption { text-align: left; font-weight: bold; font-size: 1.15rem; padding: 24px 0 8px; color: #333; }
     </style>
 </head>
 <body>
     <h1>⚠️ Informații despre Alergeni</h1>
-    <p><strong>Ultima actualizare:</strong> 3 Martie 2026</p>
+    <p><strong>Ultima actualizare:</strong> 25 Decembrie 2026</p>
 
     <div class="alert">
         <p><strong>📞 Contact:</strong> Pentru informații despre alergeni amănunțite, contactați-ne la telefon: <strong>+40 723 563 587</strong></p>
@@ -40,9 +45,31 @@
         <li><strong>Moluște</strong> -midii, stridii, caracatiță</li>
     </ol>
 
+    <h2>Alergeni pe produse</h2>
+    <p>Informațiile sunt orientative. Dacă aveți o alergie sau o intoleranță, sunați la <a href="tel:+40723563587">0723 563 587</a> înainte să comandați. Pentru meniul zilei, sosuri și băuturi, întrebați tot la telefon.</p>
+    <div class="tabel" id="tabele"></div>
+
     <h2>⚠️ Important</h2>
     <p>Produsele noastre pot fi preparate într-un mediu care conține următorii alergeni. Dacă aveți alergii sau intoleranțe, vă rugăm să ne contactați înainte de a plasa comanda.</p>
 
     <p><a href="/">← Înapoi la site</a></p>
+
+    <script src="menu.js"></script>
+    <script>
+        const categorii = [["ciorbe", "Ciorbe"], ["gatita", "Mâncare gătită"], ["gratare", "Grătare și fripturi"], ["garnituri", "Garnituri"], ["salate", "Salate"], ["platouri", "Platouri"], ["desert", "Desert"]];
+        // Recunoaste alergenii din textele cu bold (**...**) ale produselor
+        const ALERGENI = [["Gluten (grâu)", "grâu"], ["Gluten (orz)", "orz"], ["Ouă", "ou"], ["Lapte", "lapte"], ["Țelină", "țelină"], ["Muștar", "muștar"], ["Soia", "soia"], ["Susan", "susan"], ["Nuci", "nuci"], ["Sulfiți", "sulfiți"]];
+        const gaseste = t => {
+            const cuvinte = (t || "").toLowerCase().split(/[^a-zăâîșț]+/);
+            return ALERGENI.filter(([, c]) => cuvinte.includes(c)).map(([n]) => n);
+        };
+        document.getElementById("tabele").innerHTML = categorii.map(([c, titlu]) => `<table><caption>${titlu}</caption>
+            <tr><th style="width:40%">Produs</th><th style="width:30%">Conține</th><th>Poate conține</th></tr>
+            ${menuItems.filter(p => p.category === c).map(p => {
+                const are = gaseste((p.ingr.match(/\*\*.+?\*\*/g) || []).join(" "));
+                const poate = gaseste(p.poate).filter(n => !are.includes(n));
+                return `<tr><td>${p.name}</td><td><strong>${are.join(", ") || "–"}</strong></td><td>${poate.join(", ") || "–"}</td></tr>`;
+            }).join("")}</table>`).join("");
+    </script>
 </body>
 </html>
