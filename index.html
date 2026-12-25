@@ -372,6 +372,40 @@
             box-shadow: 0 0 20px rgba(255, 107, 53, 0.6);
         }
 
+        /* Stergere din cos */
+        .del-btn {
+            flex: none;
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .del-btn:hover {
+            background: rgba(255, 80, 80, 0.25);
+        }
+
+        .empty-btn {
+            width: 100%;
+            min-height: 46px;
+            margin-top: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50px;
+            background: none;
+            color: var(--light);
+            font: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .empty-btn:hover {
+            border-color: #ff5050;
+            background: rgba(255, 80, 80, 0.15);
+        }
+
         /* Alegere garnitura */
         .side-dialog {
             margin: auto;
@@ -757,6 +791,7 @@
         <div class="cart-total" id="cartTotal" style="display: none;">
             <h3>Total: <span id="totalAmount">0</span> lei</h3>
             <button class="checkout-btn" onclick="checkout()">Comandă Acum</button>
+            <button class="empty-btn" onclick="golesteCosul()">🗑️ Golește coșul</button>
         </div>
     </div>
 
@@ -977,6 +1012,13 @@
             updateCart();
         }
 
+        function golesteCosul() {
+            if (confirm('Sigur vrei să golești coșul?')) {
+                cart = [];
+                updateCart();
+            }
+        }
+
         function changeQty(id, delta) {
             const item = cart.find(i => i.id === id);
             if (item) {
@@ -1009,6 +1051,7 @@
                             <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
                             <span>${item.qty}</span>
                             <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                            <button class="del-btn" onclick="removeFromCart('${item.id}')" aria-label="Șterge ${item.name} din coș" title="Șterge produsul">🗑️</button>
                         </div>
                     </div>
                 `).join('');
