@@ -372,6 +372,56 @@
             box-shadow: 0 0 20px rgba(255, 107, 53, 0.6);
         }
 
+        /* Livrare */
+        .cart-total .delivery-min {
+            margin-bottom: 15px;
+            color: #ff5c5c;
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+
+        .delivery-min span {
+            display: block;
+            margin-top: 4px;
+        }
+
+        .delivery-box {
+            margin-bottom: 15px;
+        }
+
+        .delivery-box label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .delivery-box textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--light);
+            font: inherit;
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        .delivery-box textarea:focus {
+            outline: 2px solid var(--primary);
+        }
+
+        .delivery-box small {
+            color: #aaa;
+        }
+
+        .delivery-box .cash-note {
+            margin-top: 10px;
+            color: #ff5c5c;
+            font-weight: 600;
+        }
+
         /* Stergere din cos */
         .del-btn {
             flex: none;
@@ -791,6 +841,13 @@
         <div id="cartItems"></div>
         <div class="cart-total" id="cartTotal" style="display: none;">
             <h3>Total: <span id="totalAmount">0</span> lei</h3>
+            <p class="delivery-min" id="deliveryMin">Pentru livrare la domiciliu, comanda minimă este de 200 lei. Comenzile mai mici se ridică din locație.<span id="deliveryRest"></span></p>
+            <div class="delivery-box" id="deliveryBox" hidden>
+                <label for="adresa">Adresa de livrare</label>
+                <textarea id="adresa" rows="2" maxlength="300" autocomplete="street-address" placeholder="Strada, număr, bloc, scară, apartament"></textarea>
+                <small>Lasă gol dacă ridici comanda din locație.</small>
+                <p class="cash-note">💵 Plata se face doar cash.</p>
+            </div>
             <button class="checkout-btn" onclick="checkout()">Comandă Acum</button>
             <button class="empty-btn" onclick="golesteCosul()">🗑️ Golește coșul</button>
         </div>
@@ -808,6 +865,7 @@
     <script src="menu.js"></script>
     <script>
         let cart = [];
+        const LIVRARE_MINIMA = 200; // lei
 
         // **ou** -> <strong>ou</strong> (alergenii)
         const alergeni = t => t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
@@ -981,6 +1039,10 @@
                 
                 const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
                 document.getElementById('totalAmount').textContent = lei(total);
+                const cuLivrare = total >= LIVRARE_MINIMA;
+                document.getElementById('deliveryMin').hidden = cuLivrare;
+                document.getElementById('deliveryBox').hidden = !cuLivrare;
+                document.getElementById('deliveryRest').textContent = `Mai ai ${lei(LIVRARE_MINIMA - total)} lei până la livrare.`;
                 cartTotal.style.display = 'block';
             }
         }
@@ -1000,6 +1062,14 @@
             });
             
             message += `%0A*Total: ${lei(total)} lei*`;
+
+            const adresa = document.getElementById('adresa').value.trim();
+            if (total >= LIVRARE_MINIMA) {
+                message += adresa ? `%0A%0A*Livrare la:* ${encodeURIComponent(adresa)}` : '%0A%0A*Ridicare din locație*';
+                message += '%0A*Plata:* cash';
+            } else {
+                message += '%0A%0A*Ridicare din locație*';
+            }
             
             // Replace with your phone number
             window.open(`https://wa.me/40723563587?text=${message}`, '_blank');
