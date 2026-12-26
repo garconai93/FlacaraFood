@@ -372,6 +372,24 @@
             box-shadow: 0 0 20px rgba(255, 107, 53, 0.6);
         }
 
+        /* Produse cu detalii la telefon */
+        .tel-link {
+            color: var(--secondary);
+            white-space: nowrap;
+        }
+
+        .call-btn {
+            display: inline-flex;
+            align-items: center;
+            min-height: 45px;
+            padding: 0 20px;
+            border-radius: 50px;
+            background: var(--primary);
+            color: #111;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
         /* Platouri: 24 de ore inainte */
         .preorder-note {
             max-width: 760px;
@@ -981,10 +999,12 @@
                         <div class="menu-item-image${item.nutri ? ' has-info' : ''}"${item.nutri ? ` role="button" tabindex="0" aria-expanded="false" aria-label="Valori nutriționale ${item.name}" onclick="toggleInfo(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleInfo(this)}"` : ''}>${item.image ? `<img src="${item.image}" alt="${item.name}" width="900" height="600" loading="lazy">` : item.emoji}${item.nutri ? '<span class="info-hint">Valori nutriționale ▾</span>' : ''}</div>
                         <div class="menu-item-content">
                             <h3>${item.name}</h3>
-                            <p>${item.weight || ""}${item.ingr ? " – " + alergeni(item.ingr) : ""}${item.poate ? `<br>Poate conține: <strong>${item.poate}</strong>` : ""}${item.ingr && item.desc ? "<br>" : item.weight && item.desc ? " · " : ""}${item.desc || ""}</p>
+                            <p>${item.weight || ""}${item.ingr ? " – " + alergeni(item.ingr) : ""}${item.poate ? `<br>Poate conține: <strong>${item.poate}</strong>` : ""}${item.ingr && item.desc ? "<br>" : item.weight && item.desc ? " · " : ""}${item.desc || ""}${item.laTelefon ? '<br><strong>Detalii la telefon <a class="tel-link" href="tel:+40723563587">0723 563 587</a></strong>' : ""}</p>
                             <div class="menu-item-footer">
                                 <span class="price">${lei(item.price)} lei</span>
-                                <button class="add-btn" onclick="addToCart(${item.id})">+</button>
+                                ${item.laTelefon
+                                    ? '<a class="call-btn" href="tel:+40723563587">📞 Sună</a>'
+                                    : `<button class="add-btn" onclick="addToCart(${item.id})">+</button>`}
                             </div>
                         </div>
                         ${nutriTable(item)}

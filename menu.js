@@ -1,8 +1,9 @@
 // Lista de produse: folosita de index.html, allergens.html si valori-nutritionale.html
 const menuItems = [
     // Meniul zilei
-    { id: 11, name: "Meniu ZIUA 1", desc: "Supă + Fel principal + Desert", price: 32, category: "meniulzilei", emoji: "📅" },
-    { id: 12, name: "Meniu ZIUA 2", desc: "Ciorbă + Fel principal + Băutură", price: 35, category: "meniulzilei", emoji: "📅" },
+    { id: 80, name: "Meniu simplu", desc: "fel principal la alegere, cu garnitură, salată și sos", price: 25, category: "meniulzilei", emoji: "📅", image: "images/meniu-simplu.webp", laTelefon: true },
+    { id: 81, name: "Meniul zilei", desc: "ciorbă + fel principal", price: 28, category: "meniulzilei", emoji: "📅", image: "images/meniul-zilei.webp", laTelefon: true },
+    { id: 82, name: "Meniu cum vrei", desc: "ciorbă + fel principal la alegere, cu garnitură, salată și sos", price: 35, category: "meniulzilei", emoji: "📅", image: "images/meniu-cum-vrei.webp", laTelefon: true },
 
     // Ciorbe
     { id: 30, name: "Ciorbă de fasole cu afumătură", weight: "300 g", price: 14, category: "ciorbe", emoji: "🍲", image: "images/ciorba-fasole-afumatura.webp", ingr: "fasole, afumătură de porc, cartofi, morcov, ceapă, ardei, **țelină**, roșii, pătrunjel", poate: "grâu (borș), soia, muștar", nutri: [76, 3.6, 1, 7.2, 0.8, 3.8, 0.78] },
