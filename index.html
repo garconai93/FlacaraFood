@@ -434,7 +434,8 @@
             font-weight: 600;
         }
 
-        .delivery-box textarea {
+        .delivery-box textarea,
+        .delivery-box input {
             width: 100%;
             padding: 12px;
             border: 1px solid rgba(255, 255, 255, 0.3);
@@ -446,8 +447,14 @@
             resize: vertical;
         }
 
-        .delivery-box textarea:focus {
+        .delivery-box textarea:focus,
+        .delivery-box input:focus {
             outline: 2px solid var(--primary);
+        }
+
+        .delivery-box input {
+            min-height: 48px;
+            color-scheme: dark;
         }
 
         .delivery-box small {
@@ -882,12 +889,18 @@
         <div class="cart-total" id="cartTotal" style="display: none;">
             <h3>Total: <span id="totalAmount">0</span> lei</h3>
             <p class="cart-preorder" id="cartPreorder">⏰ Ai în coș produse de la Platouri: se comandă cu minimum 24 de ore înainte.</p>
-            <p class="delivery-min" id="deliveryMin">Pentru livrare la domiciliu, comanda minimă este de 200 lei. Comenzile mai mici se ridică din locație.<span id="deliveryRest"></span></p>
+            <div class="delivery-box" id="dateBox" hidden>
+                <label for="dataPlatou">Pentru când vrei comanda?</label>
+                <input type="datetime-local" id="dataPlatou" aria-describedby="dataHint dataErr" onchange="document.getElementById('dataErr').textContent = ''">
+                <small id="dataHint">Program: luni – vineri, 10:00 – 17:00</small>
+                <p class="cash-note" id="dataErr" role="alert"></p>
+            </div>
+            <p class="delivery-min" id="deliveryMin">Pentru livrare la domiciliu, comanda minimă este de 200 lei. Comenzile mai mici se ridică din locație și se plătesc cash sau cu cardul.<span id="deliveryRest"></span></p>
             <div class="delivery-box" id="deliveryBox" hidden>
                 <label for="adresa">Adresa de livrare</label>
                 <textarea id="adresa" rows="2" maxlength="300" autocomplete="street-address" placeholder="Strada, număr, bloc, scară, apartament"></textarea>
                 <small>Lasă gol dacă ridici comanda din locație.</small>
-                <p class="cash-note">💵 Plata se face doar cash.</p>
+                <p class="cash-note">💵 La livrare, plata se face doar cash. La ridicare din locație poți plăti și cu cardul.</p>
             </div>
             <button class="checkout-btn" onclick="checkout()">Comandă Acum</button>
             <button class="empty-btn" onclick="golesteCosul()">🗑️ Golește coșul</button>
@@ -1150,6 +1163,8 @@
                 document.getElementById('totalAmount').textContent = lei(total);
                 const cuLivrare = total >= LIVRARE_MINIMA;
                 document.getElementById('cartPreorder').hidden = !arePlatou();
+                document.getElementById('dateBox').hidden = !arePlatou();
+                document.getElementById('dataPlatou').min = primaOra();
                 document.getElementById('deliveryMin').hidden = cuLivrare;
                 document.getElementById('deliveryBox').hidden = !cuLivrare;
                 document.getElementById('deliveryRest').textContent = `Mai ai ${lei(LIVRARE_MINIMA - total)} lei până la livrare.`;
@@ -1161,8 +1176,23 @@
             document.getElementById('cartSidebar').classList.toggle('open');
         }
 
+        // Prima ora posibila pentru platouri (acum + 24 de ore), in formatul campului datetime-local
+        function primaOra() {
+            const d = new Date(Date.now() + 24 * 60 * 60 * 1000);
+            return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+        }
+
         function checkout() {
             if (cart.length === 0) return;
+
+            const data = document.getElementById('dataPlatou').value;
+            if (arePlatou() && (!data || data < primaOra())) {
+                document.getElementById('dataErr').textContent = data
+                    ? 'Platourile se fac cu minimum 24 de ore înainte. Alege o dată mai târzie.'
+                    : 'Alege data și ora pentru care vrei comanda.';
+                document.getElementById('dataPlatou').focus();
+                return;
+            }
             
             const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
             let message = "🍔 *Comandă FlacaraFood*%0A%0A";
@@ -1175,14 +1205,16 @@
 
             const adresa = document.getElementById('adresa').value.trim();
             if (total >= LIVRARE_MINIMA) {
-                message += adresa ? `%0A%0A*Livrare la:* ${encodeURIComponent(adresa)}` : '%0A%0A*Ridicare din locație*';
-                message += '%0A*Plata:* cash';
+                message += adresa
+                    ? `%0A%0A*Livrare la:* ${encodeURIComponent(adresa)}%0A*Plata:* cash`
+                    : '%0A%0A*Ridicare din locație*%0A*Plata:* cash sau card';
             } else {
-                message += '%0A%0A*Ridicare din locație*';
+                message += '%0A%0A*Ridicare din locație*%0A*Plata:* cash sau card';
             }
             
             if (arePlatou()) {
-                message += '%0A*Platouri:* comandă cu minimum 24 de ore înainte';
+                const cand = new Date(data).toLocaleString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+                message += `%0A*Pentru:* ${encodeURIComponent(cand)}`;
             }
 
             window.open(`https://wa.me/40723563587?text=${message}`, '_blank');
