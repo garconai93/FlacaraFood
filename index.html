@@ -378,7 +378,95 @@
             white-space: nowrap;
         }
 
+        .price.price-text {
+            font-size: 1rem;
+        }
+
+        .custom-form {
+            padding: 18px 20px 22px;
+        }
+
+        .custom-form fieldset {
+            border: none;
+            margin-bottom: 16px;
+        }
+
+        .custom-form legend {
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .custom-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .custom-options label {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .custom-options input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .custom-options span {
+            display: block;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50px;
+            font-size: 0.92rem;
+        }
+
+        .custom-options input:checked + span {
+            border-color: var(--secondary);
+            background: var(--secondary);
+            color: #111;
+            font-weight: 600;
+        }
+
+        .custom-options input:focus-visible + span {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .custom-form .fame {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            line-height: 1.45;
+            cursor: pointer;
+        }
+
+        .custom-form .fame input {
+            flex: none;
+            width: 22px;
+            min-height: 22px;
+            height: 22px;
+            margin-top: 1px;
+            accent-color: var(--primary);
+        }
+
+        .custom-form #customErr {
+            margin-bottom: 14px;
+            color: #ff5c5c;
+            font-weight: 600;
+        }
+
+        .custom-form .custom-info {
+            margin-bottom: 14px;
+            color: var(--secondary);
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+
         .call-btn {
+            border: none;
+            font-family: inherit;
+            font-size: 1rem;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
             min-height: 45px;
@@ -543,6 +631,7 @@
         .side-head {
             position: sticky;
             top: 0;
+            z-index: 2;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -950,6 +1039,43 @@
         <button class="empty-btn" onclick="document.getElementById('preorderDialog').close()">Renunță</button>
     </dialog>
 
+    <!-- Platoul compus de client -->
+    <dialog class="side-dialog" id="customDialog" aria-labelledby="customTitle" onclick="if (event.target === this) this.close()">
+        <div class="side-head">
+            <h3 id="customTitle">🌟 Platoul tău, cum vrei tu</h3>
+            <button class="side-close" type="button" onclick="document.getElementById('customDialog').close()" aria-label="Închide">×</button>
+        </div>
+        <div class="custom-form">
+            <fieldset>
+                <legend>Ce punem pe platou?</legend>
+                <div class="custom-options" id="customOptions"></div>
+            </fieldset>
+            <div class="delivery-box">
+                <label for="customExtra">Altceva sau detalii</label>
+                <textarea id="customExtra" rows="2" maxlength="300" placeholder="De exemplu: fără ceapă, mai mult pui"></textarea>
+            </div>
+            <div class="delivery-box">
+                <label for="customPers">Pentru câte persoane?</label>
+                <input type="number" id="customPers" min="1" max="200" inputmode="numeric" placeholder="6">
+            </div>
+            <div class="delivery-box">
+                <label for="customData">Pentru când?</label>
+                <input type="datetime-local" id="customData">
+                <small>Luni – vineri: 9:00 – 18:00, sâmbătă: 8:00 – 13:00</small>
+            </div>
+            <div class="delivery-box">
+                <label class="fame"><input type="checkbox" id="customFame" onchange="document.getElementById('customNumeBox').hidden = !this.checked"> <span>📸 Da, vreau să fiu celebru! Postați poza platoului cu numele meu.</span></label>
+            </div>
+            <div class="delivery-box" id="customNumeBox" hidden>
+                <label for="customNume">Ce nume scriem?</label>
+                <input type="text" id="customNume" maxlength="60" autocomplete="name">
+            </div>
+            <p class="custom-info">Îți răspundem pe WhatsApp cu prețul. Platoul se face cu minimum 24 de ore înainte, cu un avans de 100 lei.</p>
+            <p class="cash-note delivery-min" id="customErr" role="alert" hidden></p>
+            <button class="checkout-btn" type="button" onclick="trimitePlatoulTau()">Cere prețul pe WhatsApp</button>
+        </div>
+    </dialog>
+
     <!-- Alegere garnitura -->
     <dialog class="side-dialog" id="sideDialog" aria-labelledby="sideTitle" onclick="if (event.target === this) this.close()">
         <div class="side-head">
@@ -1016,8 +1142,10 @@
                             <h3>${item.name}</h3>
                             <p>${item.weight || ""}${item.ingr ? " – " + alergeni(item.ingr) : ""}${item.poate ? `<br>Poate conține: <strong>${item.poate}</strong>` : ""}${item.ingr && item.desc ? "<br>" : item.weight && item.desc ? " · " : ""}${item.desc || ""}${item.laTelefon ? '<br><strong>Detalii la telefon <a class="tel-link" href="tel:+40723563587">0723 563 587</a></strong>' : ""}</p>
                             <div class="menu-item-footer">
-                                <span class="price">${lei(item.price)} lei</span>
-                                ${item.laTelefon
+                                ${item.laAlegere ? '<span class="price price-text">Preț după alegere</span>' : `<span class="price">${lei(item.price)} lei</span>`}
+                                ${item.laAlegere
+                                    ? '<button class="call-btn" onclick="deschidePlatoulTau()">Alege</button>'
+                                    : item.laTelefon
                                     ? '<a class="call-btn" href="tel:+40723563587">📞 Sună</a>'
                                     : `<button class="add-btn" onclick="addToCart(${item.id})">+</button>`}
                             </div>
@@ -1295,6 +1423,55 @@
             msg.hidden = !msg.textContent;
             document.getElementById('deliveryBox').hidden = !(cuLivrare && livrare);
             document.getElementById('checkoutBtn').disabled = !deschis;
+        }
+
+        // Platoul compus de client: nu are pret, asa ca nu intra in cos, ci pleaca direct pe WhatsApp
+        const OPTIUNI_PLATOU = ['Frigărui de pui', 'Aripioare de pui', 'Crispy de pui', 'Ceafă de porc', 'Cârnăciori', 'Chifteluțe cu susan', 'Rulade cu șuncă și cașcaval', 'Bile de cașcaval', 'Brânzeturi', 'Salam și prosciutto', 'Bruschete', 'Cartofi pai', 'Cartofi wedges', 'Cartofi la cuptor', 'Legume proaspete', 'Măsline', 'Murături', 'Fructe'];
+
+        function deschidePlatoulTau() {
+            const optiuni = document.getElementById('customOptions');
+            if (!optiuni.children.length) {
+                optiuni.innerHTML = OPTIUNI_PLATOU.map(o => `<label><input type="checkbox" value="${o}"><span>${o}</span></label>`).join('');
+            }
+            document.getElementById('customErr').hidden = true;
+            document.getElementById('customData').min = primaOra();
+            const dialog = document.getElementById('customDialog');
+            dialog.showModal();
+            dialog.scrollTop = 0;
+        }
+
+        function trimitePlatoulTau() {
+            const val = id => document.getElementById(id).value.trim();
+            const alese = [...document.querySelectorAll('#customOptions input:checked')].map(i => i.value);
+            const extra = val('customExtra'), persoane = val('customPers'), data = val('customData');
+            const celebru = document.getElementById('customFame').checked, nume = val('customNume');
+            const [eroare, camp] =
+                !alese.length && !extra ? ['Alege cel puțin un produs pentru platou.', 'customExtra']
+                : !(Number(persoane) >= 1) ? ['Scrie pentru câte persoane este platoul.', 'customPers']
+                : eroareData(data) ? [eroareData(data), 'customData']
+                : celebru && !nume ? ['Scrie numele pe care să-l punem la poză.', 'customNume']
+                : [];
+            const err = document.getElementById('customErr');
+            err.textContent = eroare || '';
+            err.hidden = !eroare;
+            if (eroare) {
+                document.getElementById(camp).focus();
+                return;
+            }
+            const text = [
+                '🌟 *Platoul meu, cum vreau eu*',
+                '',
+                ...alese.map(a => `- ${a}`),
+                ...(extra ? [`*Detalii:* ${extra}`] : []),
+                '',
+                `*Persoane:* ${persoane}`,
+                `*Pentru:* ${new Date(data).toLocaleString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}`,
+                ...(celebru ? [`📸 Vreau să fiu celebru! Postați poza platoului cu numele: ${nume}`] : ['Nu doresc postarea numelui meu.']),
+                '',
+                'Aștept prețul și detaliile pentru avans.'
+            ].join('\n');
+            window.open(`https://wa.me/40723563587?text=${encodeURIComponent(text)}`, '_blank');
+            document.getElementById('customDialog').close();
         }
 
         function checkout() {

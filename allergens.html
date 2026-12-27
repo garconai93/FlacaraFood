@@ -65,7 +65,7 @@
         };
         document.getElementById("tabele").innerHTML = categorii.map(([c, titlu]) => `<table><caption>${titlu}</caption>
             <tr><th style="width:40%">Produs</th><th style="width:30%">Conține</th><th>Poate conține</th></tr>
-            ${menuItems.filter(p => p.category === c).map(p => {
+            ${menuItems.filter(p => p.category === c && p.ingr).map(p => {
                 const are = gaseste((p.ingr.match(/\*\*.+?\*\*/g) || []).join(" "));
                 const poate = gaseste(p.poate).filter(n => !are.includes(n));
                 return `<tr><td>${p.name}</td><td><strong>${are.join(", ") || "–"}</strong></td><td>${poate.join(", ") || "–"}</td></tr>`;
