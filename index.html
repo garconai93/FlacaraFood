@@ -449,6 +449,10 @@
             accent-color: var(--primary);
         }
 
+        .cart-total #cartPreorder:has(+ #cartAvans:not([hidden])) {
+            margin-bottom: 0;
+        }
+
         .custom-form #customErr {
             margin-bottom: 14px;
             color: #ff5c5c;
@@ -1017,14 +1021,14 @@
             <div class="contact-card">
                 <div class="contact-card-icon">📱</div>
                 <h3>Telefon</h>
-                <p>+40 723 563 587<br>Comanda cu ridicare din locație. Comanda minimă pentru livrare la domiciliu: 200 Ron</p>
+                <p>+40 723 563 587<br>Livrare gratuită la domiciliu: de la 200 lei<br>Sub 200 lei: ridicare din locație</p>
             </div>
             <div class="contact-card">
                 <div class="contact-card-icon">🕐</div>
                 <h3>Program</h3>
                 <p>Luni – Vineri: 9:00 – 18:00<br>Sâmbătă și Duminică: închis</p>
                 <p class="closed-note" style="margin-top:15px;" hidden></p>
-                <p style="margin-top:15px;">🛵 Comenzi cu livrare: luni – vineri, până la ora 14:00</p>
+                <p style="margin-top:15px;">🛵 Livrare gratuită de la 200 lei: luni – vineri, comenzi până la ora 14:00</p>
                 <p style="margin-top:15px;">🍽️ Platourile, pachetele și meniurile comandate din timp se pot ridica sau livra și sâmbăta, între 8:00 și 13:00.</p>
                 <p style="margin-top:15px;">🎉 Organizăm evenimente în weekend</p>
             </div>
@@ -1050,8 +1054,8 @@
         <div id="cartItems"></div>
         <div class="cart-total" id="cartTotal" style="display: none;">
             <h3>Total: <span id="totalAmount">0</span> lei</h3>
-            <p class="cart-preorder" id="cartPreorder">⏰ Ai în coș produse de la Platouri: se comandă cu minimum 24 de ore înainte.</p>
-            <p class="cart-preorder" id="cartAvans">💳 Avans: <span id="sumaAvans"></span> lei (100 lei pentru fiecare platou), în locație sau prin transfer bancar. Primești datele contului pe WhatsApp.<br>Rest de plată la ridicare sau la livrare: <span id="restPlata"></span> lei.</p>
+            <p class="cart-preorder" id="cartPreorder"><span class="liniuta">Platouri: cu minimum 24 de ore înainte</span></p>
+            <p class="cart-preorder" id="cartAvans"><span class="liniuta">Avans: <span id="sumaAvans"></span> lei, în locație sau prin transfer</span><span class="liniuta">Datele contului: pe WhatsApp</span><span class="liniuta">Rest de plată: <span id="restPlata"></span> lei</span></p>
             <div class="delivery-box" id="dateBox" hidden>
                 <label for="dataPlatou">Pentru când vrei comanda?</label>
                 <input type="datetime-local" id="dataPlatou" aria-describedby="dataHint dataErr" onchange="cuLiniute('dataErr', this.value ? eroareData(this.value) : '')">
@@ -1064,7 +1068,7 @@
                 <label for="adresa">Adresa de livrare</label>
                 <textarea id="adresa" rows="2" maxlength="300" autocomplete="street-address" placeholder="Strada, număr, bloc, scară, apartament"></textarea>
                 <small>Lasă gol dacă ridici comanda din locație.</small>
-                <p class="cash-note"><span class="liniuta">Livrare: doar cash</span><span class="liniuta">Ridicare: cash sau card</span></p>
+                <p class="cash-note"><span class="liniuta">Livrare gratuită</span><span class="liniuta">Plata: cash sau transfer bancar</span></p>
             </div>
             <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">Comandă Acum</button>
             <button class="empty-btn" onclick="golesteCosul()">🗑️ Golește coșul</button>
@@ -1209,7 +1213,7 @@
         const NOTE_CATEGORII = {
             gatita: DISPONIBILITATE,
             gratare: DISPONIBILITATE,
-            platouri: '⏰ Platourile se fac doar la comandă, cu minimum 24 de ore înainte.<br>Pentru rezervare se achită un avans de 100 lei pentru fiecare platou, în locație sau prin transfer bancar (primești datele contului pe WhatsApp).'
+            platouri: '⏰ Platouri: cu minimum 24 de ore înainte<br>💳 Avans: 100 lei de platou, în locație sau prin transfer bancar'
         };
 
         function filterMenu(category) {
@@ -1421,7 +1425,7 @@
                 document.getElementById('dataPlatou').min = primaOra();
                 document.getElementById('deliveryMin').hidden = cuLivrare;
                 afiseazaOrar(cuLivrare);
-                cuLiniute('deliveryMin', `Livrare: minimum ${LIVRARE_MINIMA} lei (mai ai ${lei(LIVRARE_MINIMA - total)} lei)\nSub ${LIVRARE_MINIMA} lei: doar ridicare, cash sau card`);
+                cuLiniute('deliveryMin', `Livrare gratuită de la ${LIVRARE_MINIMA} lei\nMai ai ${lei(LIVRARE_MINIMA - total)} lei\nSub ${LIVRARE_MINIMA} lei: doar ridicare`);
                 cartTotal.style.display = 'block';
             }
         }
@@ -1495,9 +1499,9 @@
             cuLiniute('orarMsg', inchis
                 ? inchis.text.replace('. Te așteptăm din nou', '\nRedeschidem').replace(/\.$/, '') + '\nProdusele rămân în coș'
                 : !deschis
-                ? 'Acum suntem închiși\nRidicare: luni – vineri, 9:00 – 18:00\nLivrare: luni – vineri, 9:00 – 14:00\nProdusele rămân în coș'
+                ? 'Acum suntem închiși\nRidicare: luni – vineri, 9:00 – 18:00\nLivrare gratuită: luni – vineri, 9:00 – 14:00\nProdusele rămân în coș'
                 : cuLivrare && !livrare
-                    ? 'Livrare: luni – vineri, până la 14:00\nAcum: doar ridicare, cash sau card'
+                    ? 'Livrare: luni – vineri, până la 14:00\nAcum: doar ridicare'
                     : '');
             msg.hidden = !msg.textContent;
             document.getElementById('deliveryBox').hidden = !(cuLivrare && livrare);
@@ -1580,10 +1584,10 @@
             const adresa = document.getElementById('adresa').value.trim();
             if (total >= LIVRARE_MINIMA && orar().livrare) {
                 message += adresa
-                    ? `%0A%0A*Livrare la:* ${encodeURIComponent(adresa)}%0A*Plata:* cash`
-                    : '%0A%0A*Ridicare din locație*%0A*Plata:* cash sau card';
+                    ? `%0A%0A*Livrare gratuită la:* ${encodeURIComponent(adresa)}%0A*Plata:* cash sau transfer bancar`
+                    : '%0A%0A*Ridicare din locație*';
             } else {
-                message += '%0A%0A*Ridicare din locație*%0A*Plata:* cash sau card';
+                message += '%0A%0A*Ridicare din locație*';
             }
             
             if (arePlatou()) {
