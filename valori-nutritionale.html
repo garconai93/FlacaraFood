@@ -18,7 +18,7 @@
 </head>
 <body>
     <h1>Valori nutriționale</h1>
-    <p><strong>Ultima actualizare:</strong> 25 Decembrie 2026</p>
+    <p><strong>Ultima actualizare:</strong> 27 Decembrie 2026</p>
     <p>Valori estimative, la 100 g de produs. Pentru valorile pe porție, apăsați pe poza produsului în <a href="/#menu">meniu</a>.</p>
 
     <div class="tabel" id="tabele"></div>
@@ -28,7 +28,7 @@
 
     <script src="menu.js"></script>
     <script>
-        const categorii = [["ciorbe", "Ciorbe"], ["gatita", "Mâncare gătită"], ["gratare", "Grătare și fripturi"], ["garnituri", "Garnituri"], ["salate", "Salate"], ["platouri", "Platouri"], ["desert", "Desert"]];
+        const categorii = [["ciorbe", "Ciorbe"], ["gatita", "Mâncare gătită"], ["gratare", "Grătare și fripturi"], ["garnituri", "Garnituri"], ["salate", "Salate"], ["platouri", "Platouri"], ["sosuri", "Sosuri"], ["desert", "Desert"]];
         const nr = (n, z) => n.toFixed(z).replace(/\.0+$/, "").replace(".", ",");
         document.getElementById("tabele").innerHTML = categorii.map(([c, titlu]) => `<table><caption>${titlu}</caption>
             <tr><th>Produs</th><th>Energie</th><th>Grăsimi (g)</th><th>din care saturate (g)</th><th>Glucide (g)</th><th>din care zaharuri (g)</th><th>Proteine (g)</th><th>Sare (g)</th></tr>
