@@ -1,9 +1,7 @@
 // Lista de produse: folosita de index.html, allergens.html si valori-nutritionale.html
 const menuItems = [
     // Meniul zilei
-    { id: 80, name: "Meniu simplu", desc: "fel principal la alegere, cu garnitură, salată și sos", price: 25, category: "meniulzilei", emoji: "📅", image: "images/meniu-simplu.webp", laTelefon: true },
     { id: 81, name: "Meniul zilei", desc: "ciorbă + fel principal", price: 28, category: "meniulzilei", emoji: "📅", image: "images/meniul-zilei.webp", laTelefon: true },
-    { id: 82, name: "Meniu cum vrei", desc: "ciorbă + fel principal la alegere, cu garnitură, salată și sos", price: 35, category: "meniulzilei", emoji: "📅", image: "images/meniu-cum-vrei.webp", laTelefon: true },
 
     // Ciorbe
     { id: 30, name: "Ciorbă de fasole cu afumătură", weight: "300 g", price: 14, category: "ciorbe", emoji: "🍲", image: "images/ciorba-fasole-afumatura.webp", ingr: "fasole, afumătură de porc, cartofi, morcov, ceapă, ardei, **țelină**, roșii, pătrunjel", poate: "grâu (borș), soia, muștar", nutri: [76, 3.6, 1, 7.2, 0.8, 3.8, 0.78] },
@@ -58,6 +56,7 @@ const menuItems = [
     { id: 69, name: "Platou cald", weight: "2 kg", desc: "aprox. 6 persoane", price: 160, category: "platouri", emoji: "🍖", image: "images/platou-cald.webp", ingr: "aripioare și ciocănele de pui, ceafă de porc, cârnăciori, cartofi, ardei, castraveți murați, pătrunjel", poate: "soia, muștar, țelină, lapte", nutri: [202, 13.4, 3.9, 6.4, 0.6, 13.7, 1.1] },
     { id: 70, name: "Platou cald mixt", weight: "2 kg", desc: "aprox. 6 persoane", price: 170, category: "platouri", emoji: "🍖", image: "images/platou-cald-mixt.webp", ingr: "aripioare și ciocănele de pui, ceafă de porc, cârnăciori, cartofi wedges, **telemea (lapte)**, ardei, castraveți murați", poate: "soia, muștar, țelină, grâu", nutri: [231, 15.2, 4.8, 8.2, 0.6, 15.1, 1.2] },
     { id: 71, name: "Platou cu frigărui și crispy", weight: "1,6 kg", desc: "aprox. 6 persoane", price: 165, category: "platouri", emoji: "🍢", image: "images/platou-frigarui-crispy.webp", ingr: "frigărui de pui cu ardei și ceapă, **crispy de pui (grâu, ou)**, cartofi pai, **telemea (lapte)**, **bile de cașcaval pane (lapte, grâu, ou)**, roșii, castraveți", poate: "orz, soia, muștar, țelină", nutri: [219, 10.6, 2.7, 16.2, 1.2, 14.3, 1.1] },
+    { id: 83, name: "Platou cu frigărui, crispy și chifteluțe", weight: "1,8 kg", price: 170, category: "platouri", emoji: "🍢", image: "images/platou-frigarui-crispy-chiftelute.webp", ingr: "frigărui de pui cu ardei și ceapă, **crispy de pui (grâu, ou)**, **chifteluțe cu susan (susan, ou, grâu)**, cartofi pai, **telemea (lapte)**, roșii, castraveți", poate: "orz, soia, muștar, țelină", nutri: [219, 11.3, 2.9, 13.8, 1.1, 15.3, 1.09] },
     { id: 72, name: "Platou aperitive festive", weight: "1,5 kg", desc: "aprox. 6 persoane", price: 170, category: "platouri", emoji: "🍢", image: "images/platou-aperitive-festive.webp", ingr: "**crispy de pui (grâu, ou)**, **chifteluțe cu susan (susan, ou, grâu)**, **rulade cu șuncă și cașcaval (lapte, grâu, ou)**, **chiftele cu legume (ou, grâu)**, **bile de cașcaval pane (lapte, grâu, ou)**, **telemea (lapte)**, **cașcaval (lapte)**, salam, măsline, roșii, castraveți", poate: "orz, soia, muștar, țelină", nutri: [231, 14.4, 5.1, 10.8, 1.4, 14.4, 1.3] },
 
     // Sosuri
