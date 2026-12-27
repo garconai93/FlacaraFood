@@ -29,9 +29,9 @@ const menuItems = [
     { id: 48, name: "Cârnat afumat", weight: "80 g", desc: "Garnitura din poză nu este inclusă", price: 10, category: "gratare", emoji: "🌭", image: "images/carnat-afumat.webp", ingr: "carne de porc, usturoi, condimente", poate: "soia, muștar, țelină, lapte", nutri: [320, 27, 10, 1.5, 0.5, 17, 2.3] },
     { id: 49, name: "Șnițel crocant din cotlet de porc", weight: "100 g", desc: "Garnitura din poză nu este inclusă", price: 12, category: "gratare", emoji: "🥩", image: "images/snitel-crocant-porc.webp", ingr: "cotlet de porc, **ou**, **făină de grâu**, **pesmet (grâu)**, ulei, condimente", poate: "orz, soia, lapte", nutri: [300, 17.7, 3.7, 13.3, 0.7, 21.5, 1.29] },
     { id: 50, name: "Cârnăciori subțiri", weight: "100 g", desc: "Garnitura din poză nu este inclusă", price: 12, category: "gratare", emoji: "🌭", image: "images/carnaciori-subtiri.webp", ingr: "carne tocată, usturoi, condimente", poate: "soia, muștar, țelină, lapte", nutri: [300, 25, 9, 1.5, 0.5, 17, 2] },
-    { id: 93, name: "Degețele din piept de pui", weight: "120 g", price: 14, category: "gratare", emoji: "🍗", ingr: "piept de pui, **ou**, **făină de grâu**, **pesmet (grâu)**, ulei, condimente", poate: "orz, lapte, soia", nutri: [250, 11.6, 1.9, 11, 0.6, 23.9, 1.19] },
+    { id: 93, name: "Degețele din piept de pui", weight: "120 g", price: 14, category: "gratare", emoji: "🍗", ingr: "piept de pui, **ou**, **făină de grâu**, fulgi de porumb, ulei, condimente", poate: "orz, lapte, soia", nutri: [250, 11.3, 1.8, 12.1, 0.9, 23.4, 1.17] },
     { id: 94, name: "Ceafă la cuptor", weight: "100 g", price: 15, category: "gratare", emoji: "🥩", ingr: "ceafă de porc, usturoi, ulei, condimente", poate: "muștar, soia", nutri: [291, 21.6, 7, 0, 0, 24.1, 1.39] },
-    { id: 95, name: "Chiftele de porc", weight: "50 g/buc", price: 5, category: "gratare", emoji: "🧆", ingr: "carne tocată de porc, **ou**, **pesmet (grâu)**, ceapă, usturoi, ulei, condimente", poate: "lapte, soia, muștar", nutri: [250, 17, 6, 8, 1, 16, 1.3] },
+    { id: 95, name: "Chiftele de porc", weight: "50 g/buc", price: 5, category: "gratare", emoji: "🧆", ingr: "carne tocată de porc, **ou**, **pesmet (grâu)**, ceapă, usturoi, ulei, condimente", poate: "lapte, soia, muștar", nutri: [250, 17, 6, 8, 1, 16, 1.3], laBucata: true },
 
     // Garnituri
     { id: 51, name: "Cartofi pai", weight: "120 g", price: 8, category: "garnituri", emoji: "🍟", image: "images/cartofi-pai.webp", ingr: "cartofi, **telemea (lapte)**, ulei, sare", nutri: [287, 14.6, 2.8, 33.8, 0.5, 4.7, 0.85] },
@@ -69,7 +69,6 @@ const menuItems = [
 
     // Sosuri
     { id: 19, name: "Sos de usturoi", desc: "Sos de usturoi", price: 5, category: "sosuri", emoji: "🧄" },
-    { id: 20, name: "Sos de roșii", desc: "Sos de roșii aromat", price: 5, category: "sosuri", emoji: "🍅" },
     { id: 89, name: "Sos tzatziki", weight: "50 g", price: 4, category: "sosuri", emoji: "🥒", ingr: "**iaurt (lapte)**, castraveți, usturoi, ulei, mărar", nutri: [93, 7.5, 2, 3.9, 3.7, 2.9, 0.88] },
     { id: 90, name: "Sos maioneză", weight: "30 g", price: 3, category: "sosuri", emoji: "🥚", ingr: "ulei, **ou**, **muștar**, lămâie", nutri: [690, 75, 7, 1.5, 1.2, 1.1, 1.2] },
     { id: 91, name: "Ketchup dulce", weight: "30 g", price: 3, category: "sosuri", emoji: "🍅", ingr: "roșii, zahăr, oțet, sare, condimente", poate: "țelină", nutri: [110, 0.2, 0, 26, 22, 1.3, 2] },

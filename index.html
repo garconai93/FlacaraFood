@@ -657,6 +657,41 @@
             cursor: pointer;
         }
 
+        .pieces {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            font-weight: 600;
+        }
+
+        .pieces[hidden] {
+            display: none;
+        }
+
+        .pieces span {
+            flex: 1;
+        }
+
+        .pieces small {
+            display: block;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .pieces strong {
+            min-width: 28px;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        .pieces .qty-btn {
+            width: 44px;
+            height: 44px;
+            font-size: 1.2rem;
+        }
+
         .side-list {
             padding: 12px;
         }
@@ -1082,6 +1117,12 @@
             <h3 id="sideTitle"></h3>
             <button class="side-close" onclick="document.getElementById('sideDialog').close()" aria-label="Închide">×</button>
         </div>
+        <div class="pieces" id="pieces" hidden>
+            <span>Câte bucăți?<small id="piecesInfo"></small></span>
+            <button class="qty-btn" type="button" onclick="schimbaBucati(-1)" aria-label="O bucată mai puțin">-</button>
+            <strong id="piecesNr" aria-live="polite">1</strong>
+            <button class="qty-btn" type="button" onclick="schimbaBucati(1)" aria-label="O bucată în plus">+</button>
+        </div>
         <div class="side-list" id="sideList"></div>
     </dialog>
 
@@ -1210,37 +1251,56 @@
 
         function alegeGarnitura(item) {
             const dialog = document.getElementById('sideDialog');
+            document.getElementById('pieces').hidden = !item.laBucata;
             document.getElementById('sideTitle').textContent = `Alege garnitura pentru ${item.name}`;
             document.getElementById('sideList').innerHTML =
-                `<button class="side-option side-none" onclick="adaugaCu(${item.id})">Fără garnitură – ${lei(item.price)} lei</button>` +
+                `<button class="side-option side-none" onclick="adaugaCu(${item.id})"><span>Fără garnitură – <span id="sidePret">${lei(item.price)}</span> lei</span></button>` +
                 menuItems.filter(g => g.category === 'garnituri').map(g => `
                     <button class="side-option" onclick="adaugaCu(${item.id}, ${g.id})">
                         ${g.image ? `<img src="${g.image}" alt="">` : ''}
                         <span class="side-name">${g.name}<small>${g.weight}${g.ingr ? ' – ' + alergeni(g.ingr) : ''}${g.poate ? `<br>Poate conține: <strong>${g.poate}</strong>` : ''}</small></span>
                         <span class="side-price">+${lei(g.price)} lei</span>
                     </button>`).join('');
+            felAles = item;
+            bucati = 1;
+            schimbaBucati(0);
             dialog.showModal();
             dialog.scrollTop = 0;
         }
 
+        // Produse vandute la bucata (laBucata in menu.js): clientul alege intai numarul, apoi o singura garnitura
+        let felAles = null;
+        let bucati = 1;
+
+        function schimbaBucati(delta) {
+            bucati = Math.min(50, Math.max(1, bucati + delta));
+            document.getElementById('piecesNr').textContent = bucati;
+            document.getElementById('sidePret').textContent = lei(felAles.price * bucati);
+            document.getElementById('piecesInfo').textContent = `${bucati} buc – ${lei(felAles.price * bucati)} lei`;
+        }
+
         function adaugaCu(id, idGarnitura) {
-            adauga(menuItems.find(i => i.id === id), menuItems.find(i => i.id === idGarnitura));
+            const item = menuItems.find(i => i.id === id);
+            adauga(item, menuItems.find(i => i.id === idGarnitura), item.laBucata ? bucati : 1);
             document.getElementById('sideDialog').close();
         }
 
         // Felul si garnitura intra in cos ca un singur rand
-        function linieCos(item, garnitura) {
+        // id-ul liniei: "46", "46+54" (cu garnitura), "95x3+54" (3 bucati cu garnitura)
+        function linieCos(item, garnitura, buc = 1) {
+            const idFel = item.laBucata ? `${item.id}x${buc}` : `${item.id}`;
+            const nume = item.laBucata ? `${item.name} (${buc} buc)` : item.name;
             return {
-                id: garnitura ? `${item.id}+${garnitura.id}` : `${item.id}`,
-                name: garnitura ? `${item.name} + ${garnitura.name}` : item.name,
+                id: garnitura ? `${idFel}+${garnitura.id}` : idFel,
+                name: garnitura ? `${nume} + ${garnitura.name}` : nume,
                 emoji: item.emoji,
-                price: item.price + (garnitura ? garnitura.price : 0),
+                price: item.price * buc + (garnitura ? garnitura.price : 0),
                 qty: 1
             };
         }
 
-        function adauga(item, garnitura) {
-            const linie = linieCos(item, garnitura);
+        function adauga(item, garnitura, buc = 1) {
+            const linie = linieCos(item, garnitura, buc);
             comandaTrimisa = null;
             const existing = cart.find(i => i.id === linie.id);
 
@@ -1303,9 +1363,12 @@
                 const salvat = JSON.parse(localStorage.getItem(CHEIE_COS));
                 if (!salvat || Date.now() - salvat.data > PASTREAZA_COSUL) return;
                 cart = salvat.produse.flatMap(({ id, qty }) => {
-                    const [item, garnitura] = String(id).split('+').map(n => menuItems.find(i => i.id === Number(n)));
-                    const lipsa = !item || (String(id).includes('+') && !garnitura);
-                    return lipsa || !(Number.isInteger(qty) && qty > 0) ? [] : [{ ...linieCos(item, garnitura), qty }];
+                    const [fel, idGarnitura] = String(id).split('+');
+                    const [idFel, buc = 1] = fel.split('x').map(Number);
+                    const item = menuItems.find(i => i.id === idFel);
+                    const garnitura = menuItems.find(i => i.id === Number(idGarnitura));
+                    const lipsa = !item || (idGarnitura && !garnitura) || !(Number.isInteger(buc) && buc > 0);
+                    return lipsa || !(Number.isInteger(qty) && qty > 0) ? [] : [{ ...linieCos(item, garnitura, buc), qty }];
                 });
             } catch (e) {
                 cart = [];
