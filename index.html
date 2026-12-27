@@ -529,9 +529,15 @@
             line-height: 1.45;
         }
 
-        .delivery-min span {
+        .liniuta {
             display: block;
             margin-top: 4px;
+            padding-left: 0.9em;
+            text-indent: -0.9em;
+        }
+
+        .liniuta::before {
+            content: "– ";
         }
 
         .delivery-box {
@@ -1048,17 +1054,17 @@
             <p class="cart-preorder" id="cartAvans">💳 Avans: <span id="sumaAvans"></span> lei (100 lei pentru fiecare platou), în locație sau prin transfer bancar. Primești datele contului pe WhatsApp.<br>Rest de plată la ridicare sau la livrare: <span id="restPlata"></span> lei.</p>
             <div class="delivery-box" id="dateBox" hidden>
                 <label for="dataPlatou">Pentru când vrei comanda?</label>
-                <input type="datetime-local" id="dataPlatou" aria-describedby="dataHint dataErr" onchange="document.getElementById('dataErr').textContent = this.value ? eroareData(this.value) : ''">
+                <input type="datetime-local" id="dataPlatou" aria-describedby="dataHint dataErr" onchange="cuLiniute('dataErr', this.value ? eroareData(this.value) : '')">
                 <small id="dataHint">Luni – vineri: 9:00 – 18:00<br>Sâmbătă: 8:00 – 13:00<br>Duminică: închis</small>
                 <p class="cash-note" id="dataErr" role="alert"></p>
             </div>
-            <p class="delivery-min" id="deliveryMin">Pentru livrare la domiciliu, comanda minimă este de 200 lei. Comenzile mai mici se ridică din locație și se plătesc cash sau cu cardul.<span id="deliveryRest"></span></p>
+            <p class="delivery-min" id="deliveryMin"></p>
             <p class="delivery-min" id="orarMsg" role="status" hidden></p>
             <div class="delivery-box" id="deliveryBox" hidden>
                 <label for="adresa">Adresa de livrare</label>
                 <textarea id="adresa" rows="2" maxlength="300" autocomplete="street-address" placeholder="Strada, număr, bloc, scară, apartament"></textarea>
                 <small>Lasă gol dacă ridici comanda din locație.</small>
-                <p class="cash-note">💵 La livrare, plata se face doar cash. La ridicare din locație poți plăti și cu cardul.</p>
+                <p class="cash-note"><span class="liniuta">Livrare: doar cash</span><span class="liniuta">Ridicare: cash sau card</span></p>
             </div>
             <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">Comandă Acum</button>
             <button class="empty-btn" onclick="golesteCosul()">🗑️ Golește coșul</button>
@@ -1415,9 +1421,19 @@
                 document.getElementById('dataPlatou').min = primaOra();
                 document.getElementById('deliveryMin').hidden = cuLivrare;
                 afiseazaOrar(cuLivrare);
-                document.getElementById('deliveryRest').textContent = `Mai ai ${lei(LIVRARE_MINIMA - total)} lei până la livrare.`;
+                cuLiniute('deliveryMin', `Livrare: minimum ${LIVRARE_MINIMA} lei (mai ai ${lei(LIVRARE_MINIMA - total)} lei)\nSub ${LIVRARE_MINIMA} lei: doar ridicare, cash sau card`);
                 cartTotal.style.display = 'block';
             }
+        }
+
+        // Mesajele rosii din cos: fiecare rand devine o liniuta
+        function cuLiniute(id, text) {
+            document.getElementById(id).replaceChildren(...text.split('\n').filter(Boolean).map(rand => {
+                const span = document.createElement('span');
+                span.className = 'liniuta';
+                span.textContent = rand;
+                return span;
+            }));
         }
 
         function toggleCart() {
@@ -1453,7 +1469,7 @@
         // Ridicare/livrare platouri: luni-vineri 9-18, sambata 8-13, duminica inchis
         function eroareData(data) {
             if (!data) return 'Alege data și ora pentru care vrei comanda.';
-            if (data < primaOra()) return 'Platourile se fac cu minimum 24 de ore înainte. Alege o dată mai târzie.';
+            if (data < primaOra()) return 'Platouri: cu minimum 24 de ore înainte';
             if (perioadaInchisa(data)) return perioadaInchisa(data).text + ' Alege altă zi.';
             const zi = new Date(data).getDay();
             const ora = data.slice(11, 16);
@@ -1476,13 +1492,13 @@
         function afiseazaOrar(cuLivrare) {
             const { deschis, livrare, inchis } = orar();
             const msg = document.getElementById('orarMsg');
-            msg.textContent = inchis
-                ? `${inchis.text} Produsele rămân salvate în coș.`
+            cuLiniute('orarMsg', inchis
+                ? inchis.text.replace('. Te așteptăm din nou', '\nRedeschidem').replace(/\.$/, '') + '\nProdusele rămân în coș'
                 : !deschis
-                ? 'Acum suntem închiși. Primim comenzi de luni până vineri: între 9:00 și 18:00 cu ridicare din locație și până la 14:00 cu livrare. Produsele rămân salvate în coș.'
+                ? 'Acum suntem închiși\nRidicare: luni – vineri, 9:00 – 18:00\nLivrare: luni – vineri, 9:00 – 14:00\nProdusele rămân în coș'
                 : cuLivrare && !livrare
-                    ? 'Comenzile cu livrare se primesc de luni până vineri, până la ora 14:00. Acum poți comanda doar cu ridicare din locație, cu plata cash sau cu cardul.'
-                    : '';
+                    ? 'Livrare: luni – vineri, până la 14:00\nAcum: doar ridicare, cash sau card'
+                    : '');
             msg.hidden = !msg.textContent;
             document.getElementById('deliveryBox').hidden = !(cuLivrare && livrare);
             document.getElementById('checkoutBtn').disabled = !deschis;
@@ -1547,7 +1563,7 @@
 
             const data = document.getElementById('dataPlatou').value;
             if (arePlatou() && eroareData(data)) {
-                document.getElementById('dataErr').textContent = eroareData(data);
+                cuLiniute('dataErr', eroareData(data));
                 document.getElementById('dataPlatou').focus();
                 return;
             }
