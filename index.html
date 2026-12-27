@@ -409,6 +409,10 @@
             text-align: center;
         }
 
+        .closed-note {
+            color: var(--secondary);
+        }
+
         .preorder-dialog p {
             margin: 12px 0 20px;
             line-height: 1.5;
@@ -849,6 +853,7 @@
     <section class="menu" id="menu">
         <h2 class="section-title">🍔 Meniul <span>Nostru</span></h2>
         
+        <p class="preorder-note closed-note" hidden></p>
         <div class="menu-categories">
             <button class="category-btn active" onclick="filterMenu('all')">Toate</button>
             <button class="category-btn" onclick="filterMenu('meniulzilei')">Meniul zilei</button>
@@ -887,7 +892,8 @@
             <div class="contact-card">
                 <div class="contact-card-icon">🕐</div>
                 <h3>Program</h3>
-                <p>Luni – Vineri: 10:00 – 18:00<br>Sâmbătă și Duminică: închis</p>
+                <p>Luni – Vineri: 9:00 – 18:00<br>Sâmbătă și Duminică: închis</p>
+                <p class="closed-note" style="margin-top:15px;" hidden></p>
                 <p style="margin-top:15px;">🛵 Comenzi cu livrare: luni – vineri, până la ora 14:00</p>
                 <p style="margin-top:15px;">🍽️ Platourile, pachetele și meniurile comandate din timp se pot ridica sau livra și sâmbăta, între 8:00 și 13:00.</p>
                 <p style="margin-top:15px;">🎉 Organizăm evenimente în weekend</p>
@@ -919,7 +925,7 @@
             <div class="delivery-box" id="dateBox" hidden>
                 <label for="dataPlatou">Pentru când vrei comanda?</label>
                 <input type="datetime-local" id="dataPlatou" aria-describedby="dataHint dataErr" onchange="document.getElementById('dataErr').textContent = this.value ? eroareData(this.value) : ''">
-                <small id="dataHint">Luni – vineri: 10:00 – 18:00<br>Sâmbătă: 8:00 – 13:00<br>Duminică: închis</small>
+                <small id="dataHint">Luni – vineri: 9:00 – 18:00<br>Sâmbătă: 8:00 – 13:00<br>Duminică: închis</small>
                 <p class="cash-note" id="dataErr" role="alert"></p>
             </div>
             <p class="delivery-min" id="deliveryMin">Pentru livrare la domiciliu, comanda minimă este de 200 lei. Comenzile mai mici se ridică din locație și se plătesc cash sau cu cardul.<span id="deliveryRest"></span></p>
@@ -1150,9 +1156,9 @@
             }
         }
 
-        // Cosul ramane salvat in browserul clientului 4 zile (trece de weekend); numele si preturile se iau mereu din menu.js
+        // Cosul ramane salvat in browserul clientului 14 zile (trece de weekend si de vacante); numele si preturile se iau mereu din menu.js
         const CHEIE_COS = 'flacarafood-cos';
-        const PASTREAZA_COSUL = 4 * 24 * 60 * 60 * 1000;
+        const PASTREAZA_COSUL = 14 * 24 * 60 * 60 * 1000;
 
         function salveazaCosul() {
             try {
@@ -1238,32 +1244,51 @@
             return new Date(ms).toLocaleString('sv-SE', { timeZone: 'Europe/Bucharest' }).slice(0, 16).replace(' ', 'T');
         }
 
-        // Ridicare/livrare platouri: luni-vineri 10-18, sambata 8-13, duminica inchis
+        // Perioade in care localul este inchis (ambele zile incluse). Anuntul dispare singur dupa ultima zi.
+        const INCHIS = [
+            { de: '2027-01-01', pana: '2027-01-11', text: 'Închis în perioada 1 – 11 ianuarie. Te așteptăm din nou marți, 12 ianuarie, de la ora 9:00.' }
+        ];
+        const perioadaInchisa = data => INCHIS.find(p => data.slice(0, 10) >= p.de && data.slice(0, 10) <= p.pana);
+
+        function anuntaInchis() {
+            const azi = oraRomaniei(Date.now()).slice(0, 10);
+            const urmeaza = INCHIS.find(p => azi <= p.pana);
+            document.querySelectorAll('.closed-note').forEach(n => {
+                n.textContent = urmeaza ? `📢 ${urmeaza.text}` : '';
+                n.hidden = !urmeaza;
+            });
+        }
+
+        // Ridicare/livrare platouri: luni-vineri 9-18, sambata 8-13, duminica inchis
         function eroareData(data) {
             if (!data) return 'Alege data și ora pentru care vrei comanda.';
             if (data < primaOra()) return 'Platourile se fac cu minimum 24 de ore înainte. Alege o dată mai târzie.';
+            if (perioadaInchisa(data)) return perioadaInchisa(data).text + ' Alege altă zi.';
             const zi = new Date(data).getDay();
             const ora = data.slice(11, 16);
             if (zi === 0) return 'Duminica este închis. Alege altă zi.';
             if (zi === 6) return ora < '08:00' || ora > '13:00' ? 'Sâmbăta, alege o oră între 8:00 și 13:00.' : '';
-            return ora < '10:00' || ora > '18:00' ? 'De luni până vineri, alege o oră între 10:00 și 18:00.' : '';
+            return ora < '09:00' || ora > '18:00' ? 'De luni până vineri, alege o oră între 9:00 și 18:00.' : '';
         }
 
-        // Comenzile obisnuite: luni-vineri, ridicare 10-18, livrare 10-14. Cele cu platouri se pot trimite oricand.
+        // Comenzile obisnuite: luni-vineri, ridicare 9-18, livrare 9-14. Cele cu platouri se pot trimite oricand.
         function orar() {
             if (arePlatou()) return { deschis: true, livrare: true };
             const acum = oraRomaniei(Date.now());
             const zi = new Date(acum).getDay();
             const ora = acum.slice(11);
-            const deschis = zi >= 1 && zi <= 5 && ora >= '10:00' && ora < '18:00';
-            return { deschis, livrare: deschis && ora < '14:00' };
+            const inchis = perioadaInchisa(acum);
+            const deschis = !inchis && zi >= 1 && zi <= 5 && ora >= '09:00' && ora < '18:00';
+            return { deschis, livrare: deschis && ora < '14:00', inchis };
         }
 
         function afiseazaOrar(cuLivrare) {
-            const { deschis, livrare } = orar();
+            const { deschis, livrare, inchis } = orar();
             const msg = document.getElementById('orarMsg');
-            msg.textContent = !deschis
-                ? 'Acum suntem închiși. Primim comenzi de luni până vineri: între 10:00 și 18:00 cu ridicare din locație și până la 14:00 cu livrare. Produsele rămân salvate în coș.'
+            msg.textContent = inchis
+                ? `${inchis.text} Produsele rămân salvate în coș.`
+                : !deschis
+                ? 'Acum suntem închiși. Primim comenzi de luni până vineri: între 9:00 și 18:00 cu ridicare din locație și până la 14:00 cu livrare. Produsele rămân salvate în coș.'
                 : cuLivrare && !livrare
                     ? 'Comenzile cu livrare se primesc de luni până vineri, până la ora 14:00. Acum poți comanda doar cu ridicare din locație, cu plata cash sau cu cardul.'
                     : '';
@@ -1326,6 +1351,7 @@
         renderMenu();
         incarcaCosul();
         updateCart();
+        anuntaInchis();
         setInterval(() => { if (cart.length) afiseazaOrar(cart.reduce((sum, i) => sum + i.price * i.qty, 0) >= LIVRARE_MINIMA); }, 60000);
         
         // Register Service Worker for PWA
