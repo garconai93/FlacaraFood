@@ -1181,7 +1181,7 @@
             grid.innerHTML = '';
             
             const filtered = category === 'all' 
-                ? menuItems 
+                ? (platouriPrimele ? [...menuItems].sort((a, b) => (b.category === 'platouri') - (a.category === 'platouri')) : menuItems)
                 : menuItems.filter(item => item.category === category);
             
             if (filtered.length === 0) {
@@ -1608,6 +1608,25 @@
             comandaTrimisa = cart;
             cart = [];
             updateCart();
+        }
+
+        // Doar pe 30 decembrie 2026: platourile apar primele, iar pana la inchidere (18:00) si mesajul de ultima zi
+        const acumRo = oraRomaniei(Date.now());
+        const platouriPrimele = acumRo.slice(0, 10) === '2026-12-30';
+        if (platouriPrimele) {
+            document.querySelector('.category-btn').after(document.querySelector(`.category-btn[onclick*="'platouri'"]`));
+            NOTE_CATEGORII.all = NOTE_CATEGORII.platouri;
+            const nota = document.getElementById('preorderNote');
+            nota.innerHTML = NOTE_CATEGORII.all;
+            nota.hidden = false;
+            if (acumRo.slice(11) < '18:00') {
+                document.querySelector('.hero-content h1').innerHTML = 'Azi e <span>ultima zi</span>';
+                document.querySelector('.hero-content p').innerHTML = 'pentru platourile de Revelion.<br>Tu pui muzica, noi punem masa.';
+                const buton = document.querySelector('.hero-content .cta-btn');
+                buton.textContent = 'Alege platoul →';
+                buton.href = '#preorderNote';
+                nota.style.scrollMarginTop = '95px';
+            }
         }
 
         // Initialize
